@@ -1,5 +1,5 @@
 ---
-name: autojs6
+name: autojs6-Doc-skills
 description: 编写 AutoJs6 自动化脚本的专业助手。在用户编写、调试 AutoJs6 脚本时使用此技能，包括：UI控件查找与操作、触摸/手势模拟、图像识别与截图、文件/HTTP/存储操作、多线程、事件监听、悬浮窗、对话框等。当用户提及 AutoJs6、autojs、auto.js 脚本编写、安卓自动化脚本、手机脚本自动点击等相关内容时，必须使用此技能以减少代码错误、提供准确API用法。
 ---
 
