@@ -1,0 +1,95 @@
+{
+  "skill_name": "autojs6-helper",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我写一个 AutoJs6 脚本，点击屏幕上的登录按钮，按钮的 ID 是 'login_btn'",
+      "expected_output": "提供正确的 AutoJs6 代码示例，使用 id 选择器查找控件并点击，包含错误处理",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses_id_selector",
+          "description": "Script uses id() selector to find the button",
+          "type": "string_contains",
+          "value": "id(\"login_btn\")"
+        },
+        {
+          "name": "includes_error_handling",
+          "description": "Script includes try-catch error handling",
+          "type": "string_contains",
+          "value": "try"
+        },
+        {
+          "name": "includes_timeout",
+          "description": "Script uses findOne with timeout parameter",
+          "type": "string_contains",
+          "value": "findOne("
+        },
+        {
+          "name": "checks_element_exists",
+          "description": "Script checks if element was found before clicking",
+          "type": "string_contains",
+          "value": "if"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "AutoJs6 中如何处理不同屏幕分辨率的坐标点击问题？",
+      "expected_output": "解释 setScreenMetrics 函数的用法，提供坐标适配的代码示例",
+      "files": [],
+      "assertions": [
+        {
+          "name": "mentions_setScreenMetrics",
+          "description": "Explanation mentions setScreenMetrics function",
+          "type": "string_contains",
+          "value": "setScreenMetrics"
+        },
+        {
+          "name": "provides_code_example",
+          "description": "Provides code example for handling screen resolution",
+          "type": "string_contains",
+          "value": "click("
+        },
+        {
+          "name": "explains_coordinate_scaling",
+          "description": "Explains how coordinates are scaled across resolutions",
+          "type": "string_contains",
+          "value": "缩放"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "我想在 AutoJs6 中查找文本为'确定'的按钮并点击，应该怎么做？",
+      "expected_output": "提供使用 text 选择器查找控件的代码示例，包含超时处理和错误检查",
+      "files": [],
+      "assertions": [
+        {
+          "name": "uses_text_selector",
+          "description": "Script uses text() selector to find the button",
+          "type": "string_contains",
+          "value": "text(\"确定\")"
+        },
+        {
+          "name": "includes_timeout",
+          "description": "Script uses findOne with timeout parameter",
+          "type": "string_contains",
+          "value": "findOne("
+        },
+        {
+          "name": "includes_error_handling",
+          "description": "Script includes try-catch error handling",
+          "type": "string_contains",
+          "value": "try"
+        },
+        {
+          "name": "checks_element_exists",
+          "description": "Script checks if element was found before clicking",
+          "type": "string_contains",
+          "value": "if"
+        }
+      ]
+    }
+  ]
+}

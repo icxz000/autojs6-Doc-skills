@@ -1,0 +1,345 @@
+{
+  "meta": {
+    "title": "AutoJs6 常见模式、陷阱与最佳实践",
+    "source": "基于 AutoJs6 官方文档整理"
+  },
+  "permissions_required": {
+    "无障碍服务 (Accessibility)": [
+      "selector查找控件",
+      "automator触摸操作",
+      "keys模拟按键",
+      "events.onTouch",
+      "events.onKeyDown拦截"
+    ],
+    "截图权限 (ScreenCapture)": [
+      "images.captureScreen()",
+      "takeScreenshot()"
+    ],
+    "悬浮窗权限 (DisplayOverOtherApps)": [
+      "floaty.window()",
+      "floaty.rawWindow()",
+      "console.show()"
+    ],
+    "Root权限": [
+      "shell(cmd, true)",
+      "keyCode()"
+    ],
+    "修改系统设置 (WRITE_SETTINGS)": [
+      "device.setBrightness()",
+      "device.setVolume()"
+    ],
+    "读取手机状态 (READ_PHONE_STATE)": [
+      "device.imei"
+    ]
+  },
+  "global_functions": {
+    "sleep(ms)": "暂停执行指定毫秒",
+    "currentPackage()": "当前前台应用包名",
+    "currentActivity()": "当前前台Activity名",
+    "setClip(text)": "设置剪贴板",
+    "getClip()": "获取剪贴板",
+    "random(min, max)": "生成随机整数[min, max]",
+    "random()": "生成0~1随机浮点数",
+    "exit()": "退出当前脚本",
+    "auto()": "请求无障碍服务（若未开启弹引导）",
+    "auto.waitFor()": "等待无障碍服务开启（阻塞）",
+    "requiresApi(level)": "要求最低API级别",
+    "requiresAutojsVersion(ver)": "要求最低AutoJs6版本"
+  },
+  "common_patterns": {
+    "等待页面加载后操作": {
+      "desc": "等待特定控件出现再操作，避免因页面未加载完就操作而失败",
+      "example": "text('登录').waitFor();\ntext('登录').findOne().click();"
+    },
+    "带超时的查找": {
+      "desc": "避免永久阻塞，加超时返回null再判断",
+      "example": "let btn = text('确定').findOne(3000);\nif (btn) {\n  btn.click();\n} else {\n  console.log('未找到确定按钮');\n}"
+    },
+    "截图后找色/找图": {
+      "desc": "每次操作前重新截图，避免用旧截图判断",
+      "example": "let img = images.captureScreen();\nlet pt = images.findColor(img, '#FF0000', {threshold: 10});\nif (pt) {\n  click(pt.x, pt.y);\n}\nimg.recycle();"
+    },
+    "循环执行直到条件满足": {
+      "desc": "用while配合sleep轮询，避免频繁截图占用资源",
+      "example": "while (!text('完成').exists()) {\n  sleep(500);\n}\ntext('完成').findOne().click();"
+    },
+    "多线程UI更新": {
+      "desc": "子线程中需通过ui.run()操作UI",
+      "example": "let t = threads.start(function() {\n  let result = doHeavyWork();\n  ui.run(function() {\n    textView.setText(result);\n  });\n});"
+    },
+    "存储脚本状态": {
+      "desc": "跨次运行保存状态用storages",
+      "example": "let s = storages.create('myScript');\nlet count = s.get('count', 0);\ncount++;\ns.put('count', count);\nconsole.log('已运行次数: ' + count);"
+    },
+    "安全滑动（坐标比例化）": {
+      "desc": "用屏幕比例代替固定坐标，适配不同分辨率",
+      "example": "let W = device.width, H = device.height;\nswipe(W*0.5, H*0.8, W*0.5, H*0.2, 500); // 向上滑动"
+    },
+    "启动APP并等待": {
+      "desc": "启动应用后等待主界面出现",
+      "example": "app.launchPackage('com.example.app');\n// 等待应用主界面某控件出现\ntext('首页').waitFor();"
+    },
+    "模拟人工操作（随机延迟）": {
+      "desc": "避免被检测为机器人，添加随机延迟",
+      "example": "sleep(random(500, 1500));\nclick(x, y);\nsleep(random(300, 800));"
+    }
+  },
+  "top_mistakes": [
+    {
+      "mistake": "忘记开启无障碍服务",
+      "symptom": "selector操作全部无效，click()返回false",
+      "fix": "在脚本开头加 auto.waitFor() 或 auto()"
+    },
+    {
+      "mistake": "Image对象不回收",
+      "symptom": "长时间运行后内存溢出崩溃",
+      "fix": "每次截图用完后调用 img.recycle()"
+    },
+    {
+      "mistake": "findOne()无超时",
+      "symptom": "脚本永久卡死",
+      "fix": "改为 findOne(5000)，并判断是否为null"
+    },
+    {
+      "mistake": "UI脚本忘写 'ui';",
+      "symptom": "ui模块方法报错或无效",
+      "fix": "在脚本第一行加 'ui';"
+    },
+    {
+      "mistake": "固定坐标不适配分辨率",
+      "symptom": "在不同设备上点击错位",
+      "fix": "改用 device.width/device.height 的比例坐标"
+    },
+    {
+      "mistake": "子线程直接操作UI",
+      "symptom": "报错 Only the original thread that created a view hierarchy can touch its views",
+      "fix": "改用 ui.run(() => { ... })"
+    },
+    {
+      "mistake": "悬浮窗不关闭",
+      "symptom": "脚本结束后悬浮窗残留",
+      "fix": "在脚本退出前调用 floaty.closeAll()"
+    },
+    {
+      "mistake": "截图权限每次弹授权框",
+      "symptom": "第一次captureScreen()弹出系统授权框",
+      "fix": "在脚本开头调用一次 images.captureScreen() 触发授权，或使用 requestScreenCapture()"
+    },
+    {
+      "mistake": "JSON.parse失败不处理",
+      "symptom": "解析HTTP响应报错崩溃",
+      "fix": "用 try-catch 包裹 JSON.parse() 或 body.json()"
+    },
+    {
+      "mistake": "不同版本API差异",
+      "symptom": "某方法不存在或行为不符合预期",
+      "fix": "使用 requiresAutojsVersion() 或查阅对应版本文档"
+    }
+  ],
+  "selector_tips": {
+    "选择器优先级建议（从精确到宽泛）": [
+      "id() — 最精确，优先用",
+      "text() / desc() — 文本/描述精确匹配",
+      "textContains() / descContains() — 包含匹配",
+      "className() + 其他条件 — 类名+属性组合",
+      "className() — 最宽泛，配合索引用"
+    ],
+    "获取控件文本": "obj.getText() — 返回string，可能为null",
+    "获取控件坐标中心": "let b = obj.bounds(); let cx = (b.left+b.right)/2; let cy = (b.top+b.bottom)/2;",
+    "遍历控件集": "let list = className('TextView').find();\nfor (let i = 0; i < list.length; i++) {\n  console.log(list.get(i).getText());\n}",
+    "子控件操作": "let parent = id('container').findOne();\nlet child = parent.findOne(text('item'));"
+  },
+  "performance_tips": [
+    "频繁截图耗性能，尽量用selector代替图像识别",
+    "selector.exists()比findOne()开销小，判断是否存在优先用exists()",
+    "images.findColor比findImage快，颜色判断优先findColor",
+    "sleep()时长合理设置，太短频繁轮询耗CPU，太长影响响应速度",
+    "大量文件IO操作用异步或线程分离",
+    "多线程时用threads.lock()保护共享资源"
+  ],
+  "debugging_tips": [
+    "用 console.log() 在关键点输出变量值",
+    "用 console.time()/timeEnd() 测量代码段耗时",
+    "用 JSON.stringify(obj) 输出对象内容",
+    "截图后用 images.save() 保存到文件检查图像内容",
+    "用 selector.find() 打印所有匹配控件的文本：find().forEach(v => console.log(v.getText()))",
+    "开启控制台悬浮窗 console.show() 实时查看日志"
+  ],
+  "rhino_engine_notes": {
+    "desc": "AutoJs6 使用 Mozilla Rhino JavaScript 引擎，有别于V8",
+    "differences": [
+      "不支持 ES6 的全部特性（如不支持 WeakRef，部分解构语法有限制）",
+      "支持 let/const/箭头函数/模板字符串/解构/Promise（基本）",
+      "可以直接使用 Java 类：importClass(java.util.ArrayList)",
+      "Java 异常需用 try-catch 捕获",
+      "Rhino的Number精度与V8略有不同，大整数计算需注意"
+    ],
+    "java_interop_example": "importClass(java.util.HashMap);\nlet map = new java.util.HashMap();\nmap.put('key', 'value');\nconsole.log(map.get('key'));"
+  },
+  "official_module_notes": {
+    "documentation": [
+      "文档采用 JSDoc 标准标注可变参数, 需额外注意 JSDoc 的尾数组标识代表容器, 用于容纳展开后的参数:"
+    ],
+    "httpResponseHeadersType": [
+      "注意原始媒体内容的类型通过 content-type(p-content-type) 首部给出, 而 content-encoding 应用于数据的表示或编码形式. 如果原始媒体以某种方式编码 (如 zip 文件), 则该信息不应该被包含在 content-encoding 首部内.",
+      "| 指令 | 含义 | |----------------|-------------------------------------------------------| | | 对于不包含凭据的请求, 服务器会以 \"\" 作为通配符, 从而允许任意来源的请求代码都具有访问资源的权限 | | &lt;origin&gt; | 指定一个来源 (仅能指定一个). 若服务器支持多个来源的客户端, 其必须以与指定客户端匹配的来源来响应请求 | | null | 指定来源为 \"null\", 不建议被使用 "
+    ],
+    "keys": [
+      "按键模拟部分提供了一些模拟物理按键的全局函数, 包括Home、音量键、照相键等, 有的函数依赖于无障碍服务, 有的函数依赖于root权限.",
+      "一般来说, 以大写字母开头的函数都依赖于root权限. 执行此类函数时, 如果没有root权限, 则函数执行后没有效果, 并会在控制台输出一个警告.",
+      "模拟按下Home键. 此函数依赖于root权限.",
+      "模拟按下返回键. 此函数依赖于root权限.",
+      "模拟按下电源键. 此函数依赖于root权限."
+    ],
+    "events": [
+      "需要注意的是, 事件的处理是单线程的, 并且仍然在原线程执行, 如果脚本主体或者其他事件处理中有耗时操作、轮询等, 则事件将无法得到及时处理（会进入事件队列等待脚本主体或其他事件处理完成才执行）. 例如:",
+      "没有root权限调用该函数则什么也不会发生.",
+      "通知监听依赖于通知服务, 如果通知服务没有运行, 会抛出异常并跳转到通知权限开启界面. （有时即使通知权限已经开启通知服务也没有运行, 这时需要关闭权限再重新开启一次）",
+      "注意, 与Node.js不同, 这是一个硬性限制. EventEmitter 实例不允许添加更多的监听器, 监听器超过最大数量时会抛出TooManyListenersException.",
+      "注意, 在代码中移除其他地方添加的监听器是一个不好的做法, 尤其是当 EventEmitter 实例是其他组件或模块创建的."
+    ],
+    "ocr": [
+      "js / 申请屏幕截图权限. / images.requestScreenCapture();",
+      "js / 申请屏幕截图权限. / images.requestScreenCapture();",
+      "js images.requestScreenCapture(); / 申请屏幕截图权限. / let img = images.captureScreen(); / 截屏并获取包装图像对象. / ocr.recognizeText(img).filter(text = text.includes('app')); / 过滤结果. /",
+      "js images.requestScreenCapture(); / 申请屏幕截图权限. / let img = images.captureScreen(); / 截屏并获取包装图像对象. / ocr.recognizeText(img, 0, 0, 100, 150 ).filter(text = text.includes('app')); / 过滤结果. /",
+      "js / 申请屏幕截图权限. / images.requestScreenCapture();"
+    ],
+    "files": [
+      "注意, 该数组是Java的数组, 不具有JavaScript数组的forEach, slice等函数."
+    ],
+    "shizuku": [
+      "- 设备已安装 Shizuku 应用(https://github.com/RikkaApps/Shizuku/releases) (版本不低于 11) - Shizuku 服务已启动 (参阅 Shizuku 用户手册(https://shizuku.rikka.app/guide/setup/start-shizuku)) - AutoJs6 首页抽屉开启 Shizuku 权限开关",
+      "/ 授予 AutoJs6 \"修改安全设置\" 权限. / shizuku('pm grant org.autojs.autojs6 android.permission.WRITE_SECURE_SETTINGS');",
+      "/ 授予 AutoJs6 \"投影媒体\" 权限. / shizuku('appops set org.autojs.autojs6 PROJECT_MEDIA allow');"
+    ],
+    "autojs": [
+      "autojs 全局对象主要包含与 AutoJs6 应用本身相关的属性及方法, 如获取 AutoJs6 的 Root 状态 / 语言标签 / 权限状态 等.",
+      "获取 AutoJs6 的 Root 权限有效性.",
+      "注意上述示例的检测结果取决于 AutoJs6 的 强制 Root 权限检查 设置. 此设置可通过 AutoJs6 应用设置修改, 或 setRootMode(m-setrootmode) 方法携带 isWriteIntoPreference 参数实现修改.",
+      "获取 AutoJs6 的 Root 权限状态.",
+      "js / 是否为 '自动检测 Root 权限' 状态. / console.log(autojs.getRootMode() === RootMode.AUTO_DETECT); / 是否为 '强制 Root 模式' 状态. / console.log(autojs.getRootMode() === RootMode.FORCE_ROOT); / 是否为 '强制非 Root 模式' 状态. / console.log(autojs.getRootMode() === RootMode.FORC"
+    ],
+    "engines": [
+      "function helloWorld(){ //注意, 这里的变量和脚本主体的变量并不共享 toast(\"hello world\"); } engines.execScript(\"hello world\", \"helloWorld();n\" + helloWorld.toString());"
+    ],
+    "automator": [
+      "高权限自动化 (RootAutomator)",
+      "本章节介绍了一些使用坐标进行点击、滑动的函数. 这些函数有的需要安卓7.0以上, 有的需要root权限.",
+      "控件和坐标也可以相互结合. 一些控件是无法点击的(clickable为false), 无法通过.click()函数来点击, 这时如果安卓版本在7.0以上或者有root权限, 就可以通过以下方式来点击：",
+      "//获取这个控件 var widget = id(\"xxx\").findOne(); //获取其中心位置并点击 click(widget.bounds().centerX(), widget.bounds().centerY()); //如果用root权限则用Tap",
+      "注意以下命令只有Android7.0及以上才有效"
+    ],
+    "color": [
+      "注意区分 colors.rgba 与 colors.argb:"
+    ],
+    "sensors": [
+      "要注意的是, 每个传感器的数据并不相同, 所以对他们调用on()监听事件时的回调函数参数也不是相同, 例如光线传感器参数为(event, light), 加速度传感器参数为(event, ax, ay, az). 甚至在某些设备上的传感器参数有所增加, 例如华为手机的距离传感器为三个参数, 一般手机只有一个参数."
+    ],
+    "device": [
+      "此模块的部分函数, 例如调整音量, 需要\"修改系统设置\"的权限. 如果没有该权限, 会抛出SecurityException并跳转到权限设置界面.",
+      "可能的后续修改：未来可能增加有root权限的情况下通过root权限获取, 从而在没有WLAN连接的情况下也能返回正确的Mac地址, 因此请勿使用此函数判断WLAN连接.",
+      "此函数需要\"修改系统设置\"的权限. 如果没有该权限, 会抛出SecurityException并跳转到权限设置界面.",
+      "此函数需要\"修改系统设置\"的权限. 如果没有该权限, 会抛出SecurityException并跳转到权限设置界面.",
+      "此函数需要\"修改系统设置\"的权限. 如果没有该权限, 会抛出SecurityException并跳转到权限设置界面."
+    ],
+    "base64": [
+      "但需注意参数的字符编码方式 (默认为 UTF-8), 当存在超出编码表示范围的字符时, 可逆性将遭到破坏:"
+    ],
+    "colorType": [
+      "注意区分 ColorsetRgba 与 ColorsetArgb:"
+    ],
+    "uiSelectorType": [
+      "textStartsWith('star') 同样是一个文本选择器, 可以匹配控件 wA, 注意文本匹配是大小写敏感的.",
+      "descStartsWith('star') 同样是一个内容描述标签选择器, 可以匹配控件 wA, 注意内容描述标签匹配是大小写敏感的.",
+      "contentStartsWith('star') 同样是一个内容选择器, 可以匹配控件 wA, 注意内容匹配是大小写敏感的.",
+      "/ 注意到 left 坐标不是整数, 因此会同时筛选 654 和 655 两个 left 坐标. / / 如果控件 w 的控件矩形为 Rect(655, 192 - 972, 1728), 则它可以被上述选择器匹配. /",
+      "/ 注意到 left 坐标不是整数, 因此会外展 left 坐标, 得到 654. / / 如果控件 w 的控件矩形为 Rect(655, 192 - 972, 1728), 则它可以被上述选择器匹配. /"
+    ],
+    "console": [
+      "/ 使用音量键控制, 例如按下 \"音量减\" 键关闭窗口 (需要无障碍服务). /"
+    ],
+    "notice": [
+      "- 通知全局开关默认未开启或被用户关闭 - 通知权限 Manifest.permission.POST_NOTIFICATIONS 未授予或被撤回",
+      "部分机型的 toast 功能依赖通知权限, 如需在使用 toast 时检查通知权限是否被阻止, 可使用 isEnabled 或 ensureEnabled 方法:",
+      "但需要注意参数类型需严格符合要求, AutoJs6 内置的 全能类型(omniTypes) 是不可用的."
+    ],
+    "ui": [
+      "注意：并不是所有属性都能在js代码设置, 有一些属性只能在布局创建时设置, 例如style属性；还有一些属性虽然能在代码中设置, 但是还没支持；对于这些情况, 在Auto.js Pro 8.1.0+会抛出异常, 其他版本则不会抛出异常.",
+      "View在布局中的\"重力\", 用于决定View本身在他的父布局的位置, 可以设置的值和gravity属性相同. 注意把这个属性和gravity属性区分开来.",
+      "要注意的是, layout_gravity的属性不一定总是生效的, 具体取决于布局的类别. 例如不能让水平布局中的第一个子控件靠底部显示(否则和水平布局本身相违背).",
+      "View和他的自身内容的间距, 也就是内边距. 注意和margin属性区分开来, margin属性是View之间的间距, 而padding是View和他自身内容的间距. 举个例子, 一个文本控件的padding也即文本控件的边缘和他的文本内容的间距, paddingLeft即文本控件的左边和他的文本内容的间距.",
+      "需要注意的是, style属性只支持安卓5.1及其以上."
+    ],
+    "image": [
+      "需要注意的是, image对象创建后尽量在不使用时进行回收, 同时避免循环创建大量图片. 因为图片是一种占用内存比较大的资源, 尽管Auto.js通过各种方式（比如图片缓存机制、垃圾回收时回收图片、脚本结束时回收所有图片）尽量降低图片资源的泄漏和内存占用, 但是糟糕的代码仍然可以占用大量内存.",
+      "向系统申请屏幕截图权限, 返回是否请求成功.",
+      "第一次使用该函数会弹出截图权限请求, 建议选择“总是允许”.",
+      "这个函数只是申请截图权限, 并不会真正执行截图, 真正的截图函数是captureScreen().",
+      "如果不指定landscape值, 则截图方向由当前设备屏幕方向决定, 因此务必注意执行该函数时的屏幕方向."
+    ],
+    "noticeOptionsType": [
+      "需额外注意, isSilent 只能强制通知消息静音免振, 而不会使原本没有声音或振动反馈的通知发出声音或产生振动."
+    ],
+    "shell": [
+      "cmd {string} 要执行的命令 root {Boolean} 是否以root权限运行, 默认为false.",
+      "code {number} 返回码. 执行成功时为0, 失败时为非0的数字. result {string} 运行结果(stdout输出结果) error {string} 运行的错误信息(stderr输出结果). 例如执行需要root权限的命令但没有授予root权限会返回错误信息\"Permission denied\".",
+      "root {Boolean} 是否以root权限运行一个shell进程, 默认为false. 这将会影响其后使用该Shell对象执行的命令的权限",
+      "注意, 命令执行是\"异步\"的、非阻塞的. 也就是不会等待命令完成后才继续向下执行.",
+      "输出所有已知权限, 或者, 仅输出 group 中的权限. 选项："
+    ],
+    "versionType": [
+      "注意版本号参数的格式要求, 只能以数字开头, 不支持 v5.2.3 这样的以 v 开头的参数形式.",
+      "/ 注意虽然 '2' 与 '2.0.0' 版本比较等同, 即 new Version('2').isEqual('2.0.0') 为 true, 但两者 getSubversionNumbers() 不同. / console.log(new Version('2.0.0').getSubversionNumbers()); // 2, 0, 0 console.log(new Version('2').getSubversionNumbers()); // 2"
+    ],
+    "crypto": [
+      "但需额外注意, 某些算法生成的密钥对, 仅仅用作密钥交换, 密钥交换后将确定一个对称密钥, 最终使用一个对称密钥算法 (如 DES) 进行加解密. 因此密钥对不一定参与非对称加解密过程."
+    ],
+    "global": [
+      "需特别注意, 回调方法的返回值具有穿透性. 在回调方法内使用 return 语句, 将直接影响 wait() 的返回值 (undefined 除外)."
+    ],
+    "dialogs": [
+      "需要特别注意的是, 对话框在ui模式下不能像通常那样使用, 应该使用回调函数或者Promise(https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/)的形式. 理解这一点可能稍有困难. 举个例子:"
+    ],
+    "dataTypes": [
+      "注: 需额外注意元组类型与 JSDoc 表示数组方法的异同. 另外 JavaScript 中没有元组的概念.",
+      "需额外注意 toRgba(colorm-torgba) 和 toArgb(colorm-toargb) 结果中的 A (alpha) 分量, 默认范围为 0..255, 而其他方法则恒为 0..1:"
+    ],
+    "uiObjectType": [
+      "内容描述标签可以帮助需要无障碍服务的用户 (如视力障碍人群等) 理解当前控件的用途或说明. 如 TalkBack(https://support.google.com/accessibility/android/topic/10601570?hl=zh-Hans) 开启后可以朗读控件的内容描述标签, 对于理解那些没有文本内容的控件尤其重要."
+    ],
+    "app": [
+      "root {Boolea} 是否以root权限启动、发送该intent. 使用该参数后, 不能使用context.startActivity()等方法, 而应该直接使用诸如app.startActivity({...})的方法.",
+      "需要注意的是, 除非应用专门暴露Activity出来, 否则在没有root权限的情况下使用intent是无法跳转到特定Activity、应用的特定界面的. 例如我们能通过Intent跳转到QQ的分享界面, 是因为QQ对外暴露了分享的Activity；而在没有root权限的情况下, 我们无法通过intent跳转到QQ的设置界面, 因为QQ并没有暴露这个Activity.",
+      "但如果有root权限, 则在intent的参数加上\"root\": true即可. 例如使用root权限跳转到Auto.js的设置界面为：",
+      "需要注意的是, 在高版本Android上, 由于系统限制直接在Uri暴露文件的绝对路径, 因此如果uri字符串是文件file://..., 返回的Uri会是诸如content://...的形式.",
+      "从一个文件路径创建一个uri对象. 需要注意的是, 在高版本Android上, 由于系统限制直接在Uri暴露文件的绝对路径, 因此返回的Uri会是诸如content://...的形式."
+    ],
+    "timers": [
+      "需要注意的是, 这些定时器仍然是单线程的. 如果脚本主体有耗时操作或死循环, 则设定的定时器不能被及时执行, 例如："
+    ],
+    "runtime": [
+      "permissions {Array} 权限的字符串数组",
+      "//请求GPS权限 runtime.requestPermissions(\"access_fine_location\");",
+      "尽管安卓有很多权限, 但必须写入Manifest才能动态申请, 为了防止权限的滥用, 目前Auto.js只能额外申请两个权限：",
+      "access_fine_location GPS权限 record_audio 录音权限",
+      "您可以通过APK编辑器来增加Auto.js以及Auto.js打包的应用的权限."
+    ],
+    "exceptions": [
+      "注意与 0 的区分, 将数量限制设置为 0 表示不显示栈追踪信息, 即禁用栈追踪收集."
+    ],
+    "toast": [
+      "部分机型需授予 \"后台弹出页面\" 权限才能正常显示 toast 消息.",
+      "部分机型的 toast 消息正常显示依赖通知权限, 当未授予通知权限或通知被 阻止 (block) 时, toast 可能无法正常显示, 参阅 notice.isEnabled(noticem-isenabled) 小节."
+    ],
+    "media": [
+      "需要注意是, 使用该模块播放音乐时是在后台异步播放的, 在脚本结束后会自动结束播放, 因此可能需要插入诸如sleep()的语句来使脚本保持运行. 例如："
+    ]
+  },
+  "project_info": {
+    "name": "AutoJs6-Documentation",
+    "main": "./api/index.html",
+    "versionName": "1.1.8",
+    "versionCode": 39
+  }
+}

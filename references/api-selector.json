@@ -1,0 +1,1261 @@
+{
+  "meta": {
+    "title": "AutoJs6 UI选择器完整API参考",
+    "source": "https://github.com/SuperMonster003/AutoJs6-Documentation",
+    "extracted_from": "json/ 目录原始文件"
+  },
+  "usage": "控件选择器(UiSelector)、控件对象(UiObject)、控件集合(UiObjectCollection)的完整方法列表",
+  "modules": {
+    "uiSelectorType": {
+      "methods": {
+        "id(str)": {
+          "desc": "[6.2.0] Global str { string } returns { UiSelector } ID 资源选择器. 筛选条件说明: ID 资源全称或 ID 资源项名称完全匹配指定字符串 关联控件属性: id 安卓资源全称格式为 package:type/entry, 即 包名:类型/资源项.ID 资源全称的 类型 为 id.一个有效的 ID 资源全称: com.test:id/some_entry.其中 com.test 为包名, some_entry 为 ID 资源项名称, com.test:id/some_entry 为 ID 资源全称. "
+        },
+        "idStartsWith(str)": {
+          "desc": "[6.2.0] Global str { string } returns { UiSelector } ID 资源选择器 的 前缀匹配筛选器. 筛选条件说明: ID 资源全称前缀或 ID 资源项名称前缀匹配指定字符串 关联控件属性: id 在 AutoJs6 中, ID 资源前缀匹配筛选器支持两种方式作为筛选条件: ID 资源全称 (如 com.test:id/some_entry) ID 资源项名称 (如 some_entry) 例如对于以下 4 个控件: wA.id(); // com.test.abc:id/some_entry wB.id();"
+        },
+        "idEndsWith(str)": {
+          "desc": "Global str { string } returns { UiSelector } ID 资源选择器 的 后缀匹配筛选器. 筛选条件说明: ID 资源全称后缀匹配指定字符串 关联控件属性: id 例如对于以下 4 个控件: wA.id(); // com.test.abc:id/some_entry wB.id(); // com.test.abc:id/some_other_entry wC.id(); // com.test.jkl:id/some_entry wD.id(); // com.test.xyz:id/some_entry idE"
+        },
+        "idContains(str)": {
+          "desc": "Global str { string } returns { UiSelector } ID 资源选择器 的 包含匹配筛选器. 筛选条件说明: ID 资源全称任意长度连续匹配指定字符串 关联控件属性: id ID 资源包含匹配筛选器在筛选时, 将同时对 ID 资源全称 和 ID 资源项名称 进行筛选. 例如对于以下 4 个控件: wA.id(); // com.test.abc:id/some_entry wB.id(); // com.test.abc:id/some_other_entry wC.id(); // com.test.jkl:id/s"
+        },
+        "idMatches(regex)": {
+          "desc": "Global DEPRECATED regex { string | RegExp } returns { UiSelector } ID 资源选择器 的 正则全匹配筛选器. 筛选条件说明: ID 资源全称的正则表达式规则完全匹配指定参数 关联控件属性: id ID 正则全匹配筛选器在筛选时, 将同时对 ID 资源全称 和 ID 资源项名称 进行筛选. 例如对于以下 4 个控件: wA.id(); // com.test.abc:id/some_entry wB.id(); // com.test.abc:id/some_other_entry wC.i"
+        },
+        "idMatch(regex)": {
+          "desc": "6.2.0 Global regex { string | RegExp } returns { UiSelector } ID 资源选择器 的 正则匹配筛选器. 筛选条件说明: ID 资源全称的正则表达式规则匹配指定参数 关联控件属性: id ID 正则匹配筛选器在筛选时, 将同时对 ID 资源全称 和 ID 资源项名称 进行筛选. 例如对于以下 4 个控件: wA.id(); // com.test.abc:id/some_entry wB.id(); // com.test.abc:id/some_other_entry wC.id(); // c"
+        },
+        "idHex(str)": {
+          "desc": "6.2.0 Global str { string } returns { UiSelector } ID 资源十六进制代表值 选择器. console.log(idHex('0x7f090117').findOnce().idEntry()); /* e.g. explorer_item_list */"
+        },
+        "text(str)": {
+          "desc": "Global str { string } returns { UiSelector } 文本选择器. 筛选条件说明: 文本完全匹配指定字符串 关联控件属性: text 例如对于以下 4 个控件: wA.text(); // start wB.text(); // Service Notification wC.text(); // Contacts wD.text(); // Coconuts text('Coconuts') 是一个文本选择器, 可以匹配控件 wD. text('start') 同样是一个文本选择器, 可以匹配控件 wA.但 text"
+        },
+        "textStartsWith(str)": {
+          "desc": "Global str { string } returns { UiSelector } 文本选择器 的 前缀匹配筛选器. 筛选条件说明: 文本前缀匹配指定字符串 关联控件属性: text 例如对于以下 4 个控件: wA.text(); // start wB.text(); // Service Notification wC.text(); // Contacts wD.text(); // Coconuts textStartsWith('Co') 是一个文本选择器, 可以匹配控件 wC 和 wD. textStartsWith('star') "
+        },
+        "textEndsWith(str)": {
+          "desc": "Global str { string } returns { UiSelector } 文本选择器 的 后缀匹配筛选器. 筛选条件说明: 文本后缀匹配指定字符串 关联控件属性: text 例如对于以下 4 个控件: wA.text(); // start wB.text(); // Service Notification wC.text(); // Contacts wD.text(); // Coconuts textEndsWith('vice') 不可匹配上述任何控件. textEndsWith('ts') 可以匹配控件 wC 和 wD. 拾取"
+        },
+        "textContains(str)": {
+          "desc": "Global str { string } returns { UiSelector } 文本选择器 的 包含匹配筛选器. 筛选条件说明: 文本任意长度连续匹配指定字符串 关联控件属性: text 例如对于以下 4 个控件: wA.text(); // start wB.text(); // Service Notification wC.text(); // Contacts wD.text(); // Coconuts textContains('t') 可以匹配控件 wA, wB, wC 和 wD. textContains('on') 可以匹配控"
+        },
+        "textMatches(regex)": {
+          "desc": "Global DEPRECATED regex { string | RegExp } returns { UiSelector } 文本选择器 的 正则全匹配筛选器. 筛选条件说明: 文本的正则表达式规则完全匹配指定参数 关联控件属性: text 例如对于以下 4 个控件: wA.text(); // start wB.text(); // Service Notification wC.text(); // Contacts wD.text(); // Coconuts textMatches(/star/) 或 textMatches('star'"
+        },
+        "textMatch(regex)": {
+          "desc": "6.2.0 Global regex { string | RegExp } returns { UiSelector } 文本选择器 的 正则匹配筛选器. 筛选条件说明: 文本的正则表达式规则匹配指定参数 关联控件属性: text 例如对于以下 4 个控件: wA.text(); // start wB.text(); // Service Notification wC.text(); // Contacts wD.text(); // Coconuts textMatch(/star/) 或 textMatch('star') 可以匹配 wA 控件"
+        },
+        "desc(str)": {
+          "desc": "Global str { string } returns { UiSelector } 内容描述标签选择器. 筛选条件说明: 内容描述标签完全匹配指定字符串 关联控件属性: desc 例如对于以下 4 个控件: wA.desc(); // start wB.desc(); // Service Notification wC.desc(); // Contacts wD.desc(); // Coconuts desc('Coconuts') 是一个内容描述标签选择器, 可以匹配控件 wD. desc('start') 同样是一个内容描述标签选择器, "
+        },
+        "descStartsWith(str)": {
+          "desc": "Global str { string } returns { UiSelector } 内容描述标签选择器 的 前缀匹配筛选器. 筛选条件说明: 内容描述标签前缀匹配指定字符串 关联控件属性: desc 例如对于以下 4 个控件: wA.desc(); // start wB.desc(); // Service Notification wC.desc(); // Contacts wD.desc(); // Coconuts descStartsWith('Co') 是一个内容描述标签选择器, 可以匹配控件 wC 和 wD. descStartsW"
+        },
+        "descEndsWith(str)": {
+          "desc": "Global str { string } returns { UiSelector } 内容描述标签选择器 的 后缀匹配筛选器. 筛选条件说明: 内容描述标签后缀匹配指定字符串 关联控件属性: desc 例如对于以下 4 个控件: wA.desc(); // start wB.desc(); // Service Notification wC.desc(); // Contacts wD.desc(); // Coconuts descEndsWith('vice') 不可匹配上述任何控件. descEndsWith('ts') 可以匹配控件 wC "
+        },
+        "descContains(str)": {
+          "desc": "Global str { string } returns { UiSelector } 内容描述标签选择器 的 包含匹配筛选器. 筛选条件说明: 内容描述标签任意长度连续匹配指定字符串 关联控件属性: desc 例如对于以下 4 个控件: wA.desc(); // start wB.desc(); // Service Notification wC.desc(); // Contacts wD.desc(); // Coconuts descContains('t') 可以匹配控件 wA, wB, wC 和 wD. descContains('on"
+        },
+        "descMatches(regex)": {
+          "desc": "Global DEPRECATED regex { string | RegExp } returns { UiSelector } 内容描述标签选择器 的 正则全匹配筛选器. 筛选条件说明: 内容描述标签的正则表达式规则完全匹配指定参数 关联控件属性: desc 例如对于以下 4 个控件: wA.desc(); // start wB.desc(); // Service Notification wC.desc(); // Contacts wD.desc(); // Coconuts descMatches(/star/) 或 descMatche"
+        },
+        "descMatch(regex)": {
+          "desc": "6.2.0 Global regex { string | RegExp } returns { UiSelector } 内容描述标签选择器 的 正则匹配筛选器. 筛选条件说明: 内容描述标签的正则表达式规则匹配指定参数 关联控件属性: desc 例如对于以下 4 个控件: wA.desc(); // start wB.desc(); // Service Notification wC.desc(); // Contacts wD.desc(); // Coconuts descMatch(/star/) 或 descMatch('star') 可以"
+        },
+        "content(str)": {
+          "desc": "6.2.0 Global str { string } returns { UiSelector } 内容选择器. 筛选条件说明: 内容完全匹配指定字符串 关联控件属性: content 例如对于以下 4 个控件: wA.content(); // start wB.content(); // Service Notification wC.content(); // Contacts wD.content(); // Coconuts content('Coconuts') 是一个内容选择器, 可以匹配控件 wD. content('start') 同"
+        },
+        "contentStartsWith(str)": {
+          "desc": "6.2.0 Global str { string } returns { UiSelector } 内容选择器 的 前缀匹配筛选器. 筛选条件说明: 内容前缀匹配指定字符串 关联控件属性: content 例如对于以下 4 个控件: wA.content(); // start wB.content(); // Service Notification wC.content(); // Contacts wD.content(); // Coconuts contentStartsWith('Co') 是一个内容选择器, 可以匹配控件 wC 和 wD."
+        },
+        "contentEndsWith(str)": {
+          "desc": "6.2.0 Global str { string } returns { UiSelector } 内容选择器 的 后缀匹配筛选器. 筛选条件说明: 内容后缀匹配指定字符串 关联控件属性: content 例如对于以下 4 个控件: wA.content(); // start wB.content(); // Service Notification wC.content(); // Contacts wD.content(); // Coconuts contentEndsWith('vice') 不可匹配上述任何控件. contentEndsWi"
+        },
+        "contentContains(str)": {
+          "desc": "6.2.0 Global str { string } returns { UiSelector } 内容选择器 的 包含匹配筛选器. 筛选条件说明: 内容任意长度连续匹配指定字符串 关联控件属性: content 例如对于以下 4 个控件: wA.content(); // start wB.content(); // Service Notification wC.content(); // Contacts wD.content(); // Coconuts contentContains('t') 可以匹配控件 wA, wB, wC 和 wD. "
+        },
+        "contentMatches(regex)": {
+          "desc": "6.2.0 Global DEPRECATED regex { string | RegExp } returns { UiSelector } 内容选择器 的 正则全匹配筛选器. 筛选条件说明: 内容的正则表达式规则完全匹配指定参数 关联控件属性: content 例如对于以下 4 个控件: wA.content(); // start wB.content(); // Service Notification wC.content(); // Contacts wD.content(); // Coconuts contentMatches(/sta"
+        },
+        "contentMatch(regex)": {
+          "desc": "6.2.0 Global regex { string | RegExp } returns { UiSelector } 内容选择器 的 正则匹配筛选器. 筛选条件说明: 内容的正则表达式规则匹配指定参数 关联控件属性: content 例如对于以下 4 个控件: wA.content(); // start wB.content(); // Service Notification wC.content(); // Contacts wD.content(); // Coconuts contentMatch(/star/) 或 contentMat"
+        },
+        "className(str)": {
+          "desc": "Global str { string } returns { UiSelector } 类名选择器. 筛选条件说明: 类名或安卓控件类名简称完全匹配指定字符串 关联控件属性: className 在 AutoJs6 中, 类名选择器支持两种方式作为筛选条件: 类名全称 (如 android.widget.EditText) 安卓控件类名简称 (如 EditText) 例如对于以下 4 个控件: wA.className(); // android.view.View wB.className(); // android.widget.Button wC"
+        },
+        "classNameStartsWith(str)": {
+          "desc": "[6.2.0] Global str { string } returns { UiSelector } 类名选择器 的 前缀匹配筛选器. 筛选条件说明: 类名前缀匹配指定字符串 关联控件属性: className 在 AutoJs6 中, 类名前缀匹配筛选器支持两种方式作为筛选条件: 类名全称 (如 android.widget.EditText) 安卓控件类名简称 (如 EditText) 例如对于以下 4 个控件: wA.className(); // android.view.View wB.className(); // android.wid"
+        },
+        "classNameEndsWith(str)": {
+          "desc": "Global str { string } returns { UiSelector } 类名选择器 的 后缀匹配筛选器. 筛选条件说明: 类名后缀匹配指定字符串 关联控件属性: className 例如对于以下 4 个控件: wA.className(); // android.view.View wB.className(); // android.widget.Button wC.className(); // android.widget.EditText wD.className(); // androidx.recyclerview.widg"
+        },
+        "classNameContains(str)": {
+          "desc": "Global str { string } returns { UiSelector } 类名选择器 的 包含匹配筛选器. 筛选条件说明: 类名任意长度连续匹配指定字符串 关联控件属性: className 例如对于以下 4 个控件: wA.className(); // android.view.View wB.className(); // android.widget.Button wC.className(); // android.widget.EditText wD.className(); // androidx.recyclerview."
+        },
+        "classNameMatches(regex)": {
+          "desc": "Global DEPRECATED regex { string | RegExp } returns { UiSelector } 类名选择器 的 正则全匹配筛选器. 筛选条件说明: 类名的正则表达式规则完全匹配指定参数 关联控件属性: className 例如对于以下 4 个控件: wA.className(); // android.view.View wB.className(); // android.widget.Button wC.className(); // android.widget.EditText wD.className();"
+        },
+        "classNameMatch(regex)": {
+          "desc": "6.2.0 Global regex { string | RegExp } returns { UiSelector } 类名选择器 的 正则匹配筛选器. 筛选条件说明: 类名的正则表达式规则匹配指定参数 关联控件属性: className 例如对于以下 4 个控件: wA.className(); // android.view.View wB.className(); // android.widget.Button wC.className(); // android.widget.EditText wD.className(); // andr"
+        },
+        "packageName(str)": {
+          "desc": "Overload 1/2 Global str { string } returns { UiSelector } 包名选择器. 筛选条件说明: 包名完全匹配指定字符串 关联控件属性: packageName 例如对于以下 4 个控件: wA.packageName(); // org.mozilla.firefox wB.packageName(); // com.microsoft.office.word wC.packageName(); // com.twitter.android wD.packageName(); // com.accuwea"
+        },
+        "packageName(app)": {
+          "desc": "6.2.0 Overload 2/2 Global app { App } returns { UiSelector } 包名选择器. 筛选条件说明: 包名完全匹配指定 应用枚举类 实例的包名 关联控件属性: packageName 例如对于以下 4 个控件: wA.packageName(); // org.mozilla.firefox wB.packageName(); // com.microsoft.office.word wC.packageName(); // com.twitter.android wD.packageName(); //"
+        },
+        "packageNameStartsWith(str)": {
+          "desc": "Global str { string } returns { UiSelector } 包名选择器 的 前缀匹配筛选器. 筛选条件说明: 包名前缀匹配指定字符串 关联控件属性: packageName 例如对于以下 4 个控件: wA.packageName(); // org.mozilla.firefox wB.packageName(); // com.microsoft.office.word wC.packageName(); // com.twitter.android wD.packageName(); // com.accuweathe"
+        },
+        "packageNameEndsWith(str)": {
+          "desc": "Global str { string } returns { UiSelector } 包名选择器 的 后缀匹配筛选器. 筛选条件说明: 包名后缀匹配指定字符串 关联控件属性: packageName 例如对于以下 4 个控件: wA.packageName(); // org.mozilla.firefox wB.packageName(); // com.microsoft.office.word wC.packageName(); // com.twitter.android wD.packageName(); // com.accuweathe"
+        },
+        "packageNameContains(str)": {
+          "desc": "Global str { string } returns { UiSelector } 包名选择器 的 包含匹配筛选器. 筛选条件说明: 包名任意长度连续匹配指定字符串 关联控件属性: packageName 例如对于以下 4 个控件: wA.packageName(); // org.mozilla.firefox wB.packageName(); // com.microsoft.office.word wC.packageName(); // com.twitter.android wD.packageName(); // com.accuwe"
+        },
+        "packageNameMatches(regex)": {
+          "desc": "Global DEPRECATED regex { string | RegExp } returns { UiSelector } 包名选择器 的 正则全匹配筛选器. 筛选条件说明: 包名的正则表达式规则完全匹配指定参数 关联控件属性: packageName 例如对于以下 4 个控件: wA.packageName(); // org.mozilla.firefox wB.packageName(); // com.microsoft.office.word wC.packageName(); // com.twitter.android wD.pa"
+        },
+        "packageNameMatch(regex)": {
+          "desc": "6.2.0 Global regex { string | RegExp } returns { UiSelector } 包名选择器 的 正则匹配筛选器. 筛选条件说明: 包名的正则表达式规则匹配指定参数 关联控件属性: packageName 例如对于以下 4 个控件: wA.packageName(); // org.mozilla.firefox wB.packageName(); // com.microsoft.office.word wC.packageName(); // com.twitter.android wD.packageNam"
+        },
+        "currentApp(app)": {
+          "desc": "6.2.0 Overload 1/2 Global app { App } returns { UiSelector } 应用选择器. 筛选条件说明: 包名完全匹配指定 应用枚举类 实例的包名 关联控件属性: packageName currentApp 传入 应用枚举类 实例时, 与 packageName(app) 效果相同. 例如对于以下 4 个控件: wA.packageName(); // org.mozilla.firefox wB.packageName(); // com.microsoft.office.word wC.packageN"
+        },
+        "currentApp(name)": {
+          "desc": "6.2.0 Overload 2/2 Global name { string } - 应用枚举类实例的 [ 别名 / 当前语言应用名 / 简体中文应用名 / 英文应用名 ] returns { UiSelector } 应用选择器. 筛选条件说明: 包名完全匹配指定参数对应的 应用枚举类 实例的包名 关联控件属性: packageName 解析 name 参数, 通过 [ 别名 / 当前语言应用名 / 简体中文应用名 / 英文应用名 ] 确定 应用枚举类 唯一实例 获取上述 应用枚举类 实例的包名作为参照值 筛选包名可匹配上述参照值的控件 例如对于以下"
+        },
+        "bounds(left, top, right, bottom)": {
+          "desc": "[6.2.0] Global left { ScreenMetricNumberX } - 矩形左边界 X 坐标或百分比 top { ScreenMetricNumberY } - 矩形上边界 Y 坐标或百分比 right { ScreenMetricNumberX } - 矩形右边界 X 坐标或百分比 bottom { ScreenMetricNumberY } - 矩形下边界 Y 坐标或百分比 returns { UiSelector } 控件矩形 (Rect) 选择器. 筛选条件说明: 控件矩形完全匹配指定的边界参数 关联控件属性: bounds "
+        },
+        "boundsInside(left, top, right, bottom)": {
+          "desc": "[6.2.0] Global left { ScreenMetricNumberX } - 矩形左边界 X 坐标或百分比 top { ScreenMetricNumberY } - 矩形上边界 Y 坐标或百分比 right { ScreenMetricNumberX } - 矩形右边界 X 坐标或百分比 bottom { ScreenMetricNumberY } - 矩形下边界 Y 坐标或百分比 returns { UiSelector } 控件矩形 (Rect) 选择器. 筛选条件说明: 控件矩形完全位于指定的边界内 关联控件属性: bounds 例"
+        },
+        "boundsContains(left, top, right, bottom)": {
+          "desc": "[6.2.0] Global left { ScreenMetricNumberX } - 矩形左边界 X 坐标或百分比 top { ScreenMetricNumberY } - 矩形上边界 Y 坐标或百分比 right { ScreenMetricNumberX } - 矩形右边界 X 坐标或百分比 bottom { ScreenMetricNumberY } - 矩形下边界 Y 坐标或百分比 returns { UiSelector } 控件矩形 (Rect) 选择器. 筛选条件说明: 控件矩形完全包含指定的边界 关联控件属性: bounds 例如"
+        },
+        "boundsLeft(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberX } - 矩形左边界 X 坐标或百分比 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的左边界与指定边界相符 关联控件属性: [ boundsLeft / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(108, 48 - 112, 160) wB.bounds(); // Rect(108, 96 - 256, 1280) wC.bounds(); // Rect(108"
+        },
+        "boundsLeft(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的左边界最小值 max { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的左边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的左边界与指定的边界限制相符 关联控件属性: [ boundsLeft / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(108, 48 - 112, 160) wB.bou"
+        },
+        "boundsTop(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberY } - 矩形上边界 Y 坐标或百分比 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的上边界与指定边界相符 关联控件属性: [ boundsTop / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 96 - 112, 160) wB.bounds(); // Rect(30, 96 - 256, 1280) wC.bounds(); // Rect(24, 96"
+        },
+        "boundsTop(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的上边界最小值 max { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的上边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的上边界与指定的边界限制相符 关联控件属性: [ boundsTop / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 96 - 112, 160) wB.bound"
+        },
+        "boundsRight(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberX } - 矩形右边界 X 坐标或百分比 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的右边界与指定边界相符 关联控件属性: [ boundsRight / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(18, 48 - 256, 160) wB.bounds(); // Rect(50, 96 - 256, 1280) wC.bounds(); // Rect(66, "
+        },
+        "boundsRight(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的右边界最小值 max { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的右边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的右边界与指定的边界限制相符 关联控件属性: [ boundsRight / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(18, 48 - 256, 160) wB.bou"
+        },
+        "boundsBottom(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberY } - 矩形下边界 Y 坐标或百分比 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的下边界与指定边界相符 关联控件属性: [ boundsBottom / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 48 - 112, 1632) wB.bounds(); // Rect(30, 96 - 256, 1632) wC.bounds(); // Rect(24"
+        },
+        "boundsBottom(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的下边界最小值 max { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的下边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的下边界与指定的边界限制相符 关联控件属性: [ boundsBottom / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 48 - 112, 1632) wB.b"
+        },
+        "boundsWidth(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberX } - 矩形横向宽度或百分比度量 returns { UiSelector } 控件矩形 (Rect) 的尺寸选择器. 筛选条件说明: 控件矩形的宽度与指定度量相符 关联控件属性: [ boundsWidth / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(18, 48 - 256, 160) wA.boundsWidth(); // 238 wB.bounds(); // Rect(50, 96 - 256, 1280) wB."
+        },
+        "boundsWidth(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形横向宽度或百分比度量的最小值 max { ScreenMetricNumberX } - 矩形横向宽度或百分比度量的最大值 returns { UiSelector } 控件矩形 (Rect) 的尺寸选择器. 筛选条件说明: 控件矩形的宽度与指定的度量限制相符 关联控件属性: [ boundsWidth / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(18, 48 - 256, 160) wA.boundsWidth();"
+        },
+        "boundsHeight(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberY } - 矩形纵向高度或百分比度量 returns { UiSelector } 控件矩形 (Rect) 的尺寸选择器. 筛选条件说明: 控件矩形的高度与指定度量相符 关联控件属性: [ boundsHeight / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 48 - 112, 1632) wA.boundsHeight(); // 1584 wB.bounds(); // Rect(30, 96 - 256, 1632)"
+        },
+        "boundsHeight(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形纵向高度或百分比度量的最小值 max { ScreenMetricNumberY } - 矩形纵向高度或百分比度量的最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的高度与指定的度量限制相符 关联控件属性: [ boundsHeight / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 48 - 112, 1632) wA.boundsHeight"
+        },
+        "boundsCenterX(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberX } - 矩形中心点 X 坐标或百分比 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明: 控件矩形中心点 X 坐标与指定的坐标相符 关联控件属性: [ boundsCenterX / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(18, 48 - 256, 160) wA.boundsCenterX(); // 137 wB.bounds(); // Rect(50, 96 - 2"
+        },
+        "boundsCenterX(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形以坐标值或百分比表示的中心点 X 坐标最小值 max { ScreenMetricNumberX } - 矩形以坐标值或百分比表示的中心点 X 坐标最大值 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明:控件矩形中心点 X 坐标与指定的坐标限制相符 关联控件属性: [ boundsCenterX / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(18, 48 - 256,"
+        },
+        "boundsCenterY(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberY } - 矩形中心点 Y 坐标或百分比 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明: 控件矩形中心点 Y 坐标与指定的坐标相符 关联控件属性: [ boundsCenterY / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 48 - 112, 1632) wA.boundsCenterY(); // 840 wB.bounds(); // Rect(30, 96 - "
+        },
+        "boundsCenterY(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形以坐标值或百分比表示的中心点 Y 坐标最小值 max { ScreenMetricNumberY } - 矩形以坐标值或百分比表示的中心点 Y 坐标最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形中心点 Y 坐标与指定的坐标限制相符 关联控件属性: [ boundsCenterY / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 48 - 112,"
+        },
+        "boundsMinLeft(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的左边界最小值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的左边界与指定的边界限制相符 关联控件属性: [ boundsLeft / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(108, 48 - 112, 160) wB.bounds(); // Rect(108, 96 - 256, 1280) wC.bounds(); // "
+        },
+        "boundsMinTop(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的上边界最小值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的上边界与指定的边界限制相符 关联控件属性: [ boundsTop / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 96 - 112, 160) wB.bounds(); // Rect(30, 96 - 256, 1280) wC.bounds(); // Rec"
+        },
+        "boundsMinRight(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的右边界最小值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的右边界与指定的边界限制相符 关联控件属性: [ boundsRight / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(18, 48 - 256, 160) wB.bounds(); // Rect(50, 96 - 256, 1280) wC.bounds(); // R"
+        },
+        "boundsMinBottom(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的下边界最小值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的下边界与指定的边界限制相符 关联控件属性: [ boundsBottom / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 48 - 112, 1632) wB.bounds(); // Rect(30, 96 - 256, 1632) wC.bounds(); //"
+        },
+        "boundsMinWidth(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形横向宽度或百分比度量的最小值 returns { UiSelector } 控件矩形 (Rect) 的尺寸选择器. 筛选条件说明: 控件矩形的宽度与指定的度量限制相符 关联控件属性: [ boundsWidth / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(18, 48 - 256, 160) wA.boundsMinWidth(); // 238 wB.bounds(); // Rect(50, 96 - 256, 1"
+        },
+        "boundsMinHeight(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形纵向高度或百分比度量的最小值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的高度与指定的度量限制相符 关联控件属性: [ boundsHeight / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 48 - 112, 1632) wA.boundsMinHeight(); // 1584 wB.bounds(); // Rect(30, 96 - 25"
+        },
+        "boundsMinCenterX(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形以坐标值或百分比表示的中心点 X 坐标最小值 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明:控件矩形中心点 X 坐标与指定的坐标限制相符 关联控件属性: [ boundsCenterX / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(18, 48 - 256, 160) wA.boundsMinCenterX(); // 137 wB.bounds(); // Rec"
+        },
+        "boundsMinCenterY(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形以坐标值或百分比表示的中心点 Y 坐标最小值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形中心点 Y 坐标与指定的坐标限制相符 关联控件属性: [ boundsCenterY / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 48 - 112, 1632) wA.boundsMinCenterY(); // 840 wB.bounds(); // Re"
+        },
+        "boundsMaxLeft(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的左边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的左边界与指定的边界限制相符 关联控件属性: [ boundsLeft / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(108, 48 - 112, 160) wB.bounds(); // Rect(108, 96 - 256, 1280) wC.bounds(); // "
+        },
+        "boundsMaxTop(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的上边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的上边界与指定的边界限制相符 关联控件属性: [ boundsTop / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 96 - 112, 160) wB.bounds(); // Rect(30, 96 - 256, 1280) wC.bounds(); // Rec"
+        },
+        "boundsMaxRight(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的右边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的右边界与指定的边界限制相符 关联控件属性: [ boundsRight / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(18, 48 - 256, 160) wB.bounds(); // Rect(50, 96 - 256, 1280) wC.bounds(); // R"
+        },
+        "boundsMaxBottom(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的下边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的下边界与指定的边界限制相符 关联控件属性: [ boundsBottom / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 48 - 112, 1632) wB.bounds(); // Rect(30, 96 - 256, 1632) wC.bounds(); //"
+        },
+        "boundsMaxWidth(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberX } - 矩形横向宽度或百分比度量的最大值 returns { UiSelector } 控件矩形 (Rect) 的尺寸选择器. 筛选条件说明: 控件矩形的宽度与指定的度量限制相符 关联控件属性: [ boundsWidth / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(18, 48 - 256, 160) wA.boundsMaxWidth(); // 238 wB.bounds(); // Rect(50, 96 - 256, 1"
+        },
+        "boundsMaxHeight(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberY } - 矩形纵向高度或百分比度量的最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的高度与指定的度量限制相符 关联控件属性: [ boundsHeight / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 48 - 112, 1632) wA.boundsMaxHeight(); // 1584 wB.bounds(); // Rect(30, 96 - 25"
+        },
+        "boundsMaxCenterX(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberX } - 矩形以坐标值或百分比表示的中心点 X 坐标最大值 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明:控件矩形中心点 X 坐标与指定的坐标限制相符 关联控件属性: [ boundsCenterX / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(18, 48 - 256, 160) wA.boundsMaxCenterX(); // 137 wB.bounds(); // Rec"
+        },
+        "boundsMaxCenterY(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberY } - 矩形以坐标值或百分比表示的中心点 Y 坐标最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形中心点 Y 坐标与指定的坐标限制相符 关联控件属性: [ boundsCenterY / bounds ] 例如对于以下 3 个控件: wA.bounds(); // Rect(10, 48 - 112, 1632) wA.boundsMaxCenterY(); // 840 wB.bounds(); // Re"
+        },
+        "left(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberX } - 矩形左边界 X 坐标或百分比 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的左边界与指定边界相符 关联控件属性: [ boundsLeft / bounds ] UiSelector#boundsLeft 的别名方法."
+        },
+        "left(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的左边界最小值 max { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的左边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的左边界与指定的边界限制相符 关联控件属性: [ boundsLeft / bounds ] UiSelector#boundsLeft 的别名方法."
+        },
+        "top(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberY } - 矩形上边界 Y 坐标或百分比 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的上边界与指定边界相符 关联控件属性: [ boundsTop / bounds ] UiSelector#boundsTop 的别名方法."
+        },
+        "top(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的上边界最小值 max { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的上边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的上边界与指定的边界限制相符 关联控件属性: [ boundsTop / bounds ] UiSelector#boundsTop 的别名方法."
+        },
+        "right(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberX } - 矩形右边界 X 坐标或百分比 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的右边界与指定边界相符 关联控件属性: [ boundsRight / bounds ] UiSelector#boundsRight 的别名方法."
+        },
+        "right(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的右边界最小值 max { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的右边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的右边界与指定的边界限制相符 关联控件属性: [ boundsRight / bounds ] UiSelector#boundsRight 的别名方法."
+        },
+        "bottom(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberY } - 矩形下边界 Y 坐标或百分比 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的下边界与指定边界相符 关联控件属性: [ boundsBottom / bounds ] UiSelector#boundsBottom 的别名方法."
+        },
+        "bottom(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的下边界最小值 max { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的下边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的下边界与指定的边界限制相符 关联控件属性: [ boundsBottom / bounds ] UiSelector#boundsBottom 的别名方法."
+        },
+        "width(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberX } - 矩形横向宽度或百分比度量 returns { UiSelector } 控件矩形 (Rect) 的尺寸选择器. 筛选条件说明: 控件矩形的宽度与指定度量相符 关联控件属性: [ boundsWidth / bounds ] UiSelector#boundsWidth 的别名方法."
+        },
+        "width(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形横向宽度或百分比度量的最小值 max { ScreenMetricNumberX } - 矩形横向宽度或百分比度量的最大值 returns { UiSelector } 控件矩形 (Rect) 的尺寸选择器. 筛选条件说明: 控件矩形的宽度与指定的度量限制相符 关联控件属性: [ boundsWidth / bounds ] UiSelector#boundsWidth 的别名方法."
+        },
+        "height(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberY } - 矩形纵向高度或百分比度量 returns { UiSelector } 控件矩形 (Rect) 的尺寸选择器. 筛选条件说明: 控件矩形的高度与指定度量相符 关联控件属性: [ boundsHeight / bounds ] UiSelector#boundsHeight 的别名方法."
+        },
+        "height(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形纵向高度或百分比度量的最小值 max { ScreenMetricNumberY } - 矩形纵向高度或百分比度量的最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的高度与指定的度量限制相符 关联控件属性: [ boundsHeight / bounds ] UiSelector#boundsHeight 的别名方法."
+        },
+        "centerX(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberX } - 矩形中心点 X 坐标或百分比 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明: 控件矩形中心点 X 坐标与指定的坐标相符 关联控件属性: [ boundsCenterX / bounds ] UiSelector#boundsCenterX 的别名方法."
+        },
+        "centerX(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形以坐标值或百分比表示的中心点 X 坐标最小值 max { ScreenMetricNumberX } - 矩形以坐标值或百分比表示的中心点 X 坐标最大值 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明:控件矩形中心点 X 坐标与指定的坐标限制相符 关联控件属性: [ boundsCenterX / bounds ] UiSelector#boundsCenterX 的别名方法."
+        },
+        "centerY(value)": {
+          "desc": "6.2.0 Global value { ScreenMetricNumberY } - 矩形中心点 Y 坐标或百分比 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明: 控件矩形中心点 Y 坐标与指定的坐标相符 关联控件属性: [ boundsCenterY / bounds ] UiSelector#boundsCenterY 的别名方法."
+        },
+        "centerY(min, max)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形以坐标值或百分比表示的中心点 Y 坐标最小值 max { ScreenMetricNumberY } - 矩形以坐标值或百分比表示的中心点 Y 坐标最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形中心点 Y 坐标与指定的坐标限制相符 关联控件属性: [ boundsCenterY / bounds ] UiSelector#boundsCenterY 的别名方法."
+        },
+        "minLeft(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的左边界最小值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的左边界与指定的边界限制相符 关联控件属性: [ boundsLeft / bounds ] UiSelector#boundsMinLeft 的别名方法."
+        },
+        "minTop(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的上边界最小值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的上边界与指定的边界限制相符 关联控件属性: [ boundsTop / bounds ] UiSelector#boundsMinTop 的别名方法."
+        },
+        "minRight(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的右边界最小值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的右边界与指定的边界限制相符 关联控件属性: [ boundsRight / bounds ] UiSelector#boundsMinRight 的别名方法."
+        },
+        "minBottom(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的下边界最小值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的下边界与指定的边界限制相符 关联控件属性: [ boundsBottom / bounds ] UiSelector#boundsMinBottom 的别名方法."
+        },
+        "minWidth(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形横向宽度或百分比度量的最小值 returns { UiSelector } 控件矩形 (Rect) 的尺寸选择器. 筛选条件说明: 控件矩形的宽度与指定的度量限制相符 关联控件属性: [ boundsWidth / bounds ] UiSelector#boundsMinWidth 的别名方法."
+        },
+        "minHeight(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形纵向高度或百分比度量的最小值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的高度与指定的度量限制相符 关联控件属性: [ boundsHeight / bounds ] UiSelector#boundsMinHeight 的别名方法."
+        },
+        "minCenterX(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberX } - 矩形以坐标值或百分比表示的中心点 X 坐标最小值 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明:控件矩形中心点 X 坐标与指定的坐标限制相符 关联控件属性: [ boundsCenterX / bounds ] UiSelector#boundsMinCenterX 的别名方法."
+        },
+        "minCenterY(min)": {
+          "desc": "6.2.0 Global min { ScreenMetricNumberY } - 矩形以坐标值或百分比表示的中心点 Y 坐标最小值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形中心点 Y 坐标与指定的坐标限制相符 关联控件属性: [ boundsCenterY / bounds ] UiSelector#boundsMinCenterY 的别名方法."
+        },
+        "maxLeft(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的左边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的左边界与指定的边界限制相符 关联控件属性: [ boundsLeft / bounds ] UiSelector#boundsMaxLeft 的别名方法."
+        },
+        "maxTop(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的上边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的上边界与指定的边界限制相符 关联控件属性: [ boundsTop / bounds ] UiSelector#boundsMaxTop 的别名方法."
+        },
+        "maxRight(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberX } - 矩形以 X 坐标或百分比表示的右边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的右边界与指定的边界限制相符 关联控件属性: [ boundsRight / bounds ] UiSelector#boundsMaxRight 的别名方法."
+        },
+        "maxBottom(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberY } - 矩形以 Y 坐标或百分比表示的下边界最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的下边界与指定的边界限制相符 关联控件属性: [ boundsBottom / bounds ] UiSelector#boundsMaxBottom 的别名方法."
+        },
+        "maxWidth(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberX } - 矩形横向宽度或百分比度量的最大值 returns { UiSelector } 控件矩形 (Rect) 的尺寸选择器. 筛选条件说明: 控件矩形的宽度与指定的度量限制相符 关联控件属性: [ boundsWidth / bounds ] UiSelector#boundsMaxWidth 的别名方法."
+        },
+        "maxHeight(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberY } - 矩形纵向高度或百分比度量的最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形的高度与指定的度量限制相符 关联控件属性: [ boundsHeight / bounds ] UiSelector#boundsMaxHeight 的别名方法."
+        },
+        "maxCenterX(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberX } - 矩形以坐标值或百分比表示的中心点 X 坐标最大值 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明:控件矩形中心点 X 坐标与指定的坐标限制相符 关联控件属性: [ boundsCenterX / bounds ] UiSelector#boundsMaxCenterX 的别名方法."
+        },
+        "maxCenterY(max)": {
+          "desc": "6.2.0 Global max { ScreenMetricNumberY } - 矩形以坐标值或百分比表示的中心点 Y 坐标最大值 returns { UiSelector } 控件矩形 (Rect) 的边界选择器. 筛选条件说明: 控件矩形中心点 Y 坐标与指定的坐标限制相符 关联控件属性: [ boundsCenterY / bounds ] UiSelector#boundsMaxCenterY 的别名方法."
+        },
+        "screenCenterX(b, tolerance)": {
+          "desc": "6.2.0 Global b { boolean } - X 坐标是否居中 tolerance { number } - 居中误差容限 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明: 控件矩形中心点 X 坐标与屏幕中点 X 坐标的差值是否在误差容限内的情况与指定参数 (b) 相符 关联控件属性: [ boundsCenterX / bounds ] 例如对于以下 3 个控件: device.width; // 1080 wA.bounds(); // Rect(520, 48 - 560, 160)"
+        },
+        "screenCenterX(b)": {
+          "desc": "6.2.0 Global b { boolean } - X 坐标是否居中 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明: 控件矩形中心点 X 坐标与屏幕中点 X 坐标的差值是否在误差容限内的情况与指定参数 (b) 相符 关联控件属性: [ boundsCenterX / bounds ] UiSelector#screenCenterX(b, 0.016) 的重载方法."
+        },
+        "screenCenterX(tolerance)": {
+          "desc": "6.2.0 Global tolerance { number } - 居中误差容限 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明: 控件矩形中心点 X 坐标与屏幕中点 X 坐标的差值在误差容限内 关联控件属性: [ boundsCenterX / bounds ] UiSelector#screenCenterX(true, tolerance) 的重载方法."
+        },
+        "screenCenterX()": {
+          "desc": "6.2.0 Global returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明: 控件矩形中心点 X 坐标与屏幕中点 X 坐标的差值不大于 0.016 关联控件属性: [ boundsCenterX / bounds ] UiSelector#screenCenterX(true, 0.016) 的重载方法."
+        },
+        "screenCenterY(b, tolerance)": {
+          "desc": "6.2.0 Global b { boolean } - Y 坐标是否居中 tolerance { number } - 居中误差容限 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明: 控件矩形中心点 Y 坐标与屏幕中点 Y 坐标的差值是否在误差容限内的情况与指定参数 (b) 相符 关联控件属性: [ boundsCenterY / bounds ] 例如对于以下 3 个控件: device.height; // 1920 wA.bounds(); // Rect(10, 48 - 260, 1872"
+        },
+        "screenCenterY(b)": {
+          "desc": "6.2.0 Global b { boolean } - Y 坐标是否居中 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明: 控件矩形中心点 Y 坐标与屏幕中点 Y 坐标的差值是否在误差容限内的情况与指定参数 (b) 相符 关联控件属性: [ boundsCenterY / bounds ] UiSelector#screenCenterY(b, 0.016) 的重载方法."
+        },
+        "screenCenterY(tolerance)": {
+          "desc": "6.2.0 Global tolerance { number } - 居中误差容限 returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明: 控件矩形中心点 Y 坐标与屏幕中点 Y 坐标的差值在误差容限内 关联控件属性: [ boundsCenterY / bounds ] UiSelector#screenCenterY(true, tolerance) 的重载方法."
+        },
+        "screenCenterY()": {
+          "desc": "6.2.0 Global returns { UiSelector } 控件矩形 (Rect) 的中心点选择器. 筛选条件说明: 控件矩形中心点 Y 坐标与屏幕中点 Y 坐标的差值不大于 0.016 关联控件属性: [ boundsCenterY / bounds ] UiSelector#screenCenterY(true, 0.016) 的重载方法."
+        },
+        "screenCoverage(min)": {
+          "desc": "6.2.0 Global min { number } - 矩形可视化部分的空间占比最小值 returns { UiSelector } 控件矩形 (Rect) 的空间选择器. 筛选条件说明: 控件矩形可视化部分的空间占比 (即屏幕覆盖率) 满足指定的参数 关联控件属性: [ boundsWidth / boundsHeight / bounds ] 例如对于以下 5 个控件: device.width; // 1080 device.height; // 1920 wA.bounds(); // Rect(0, 0 - 1080, 1896) (wA."
+        },
+        "screenCoverage()": {
+          "desc": "6.2.0 Global returns { UiSelector } 控件矩形 (Rect) 的空间选择器. 筛选条件说明: 控件矩形可视化部分的屏幕占比不小于 94.8% 关联控件属性: [ boundsWidth / boundsHeight / bounds ] UiSelector#screenCoverage(0.948) 的重载方法."
+        },
+        "algorithm(str)": {
+          "desc": "Global str { string } returns { UiSelector } 选择器的算法配置器. 配置器说明: 用于配置在检索窗口控件时使用的遍历方式 配置选项 (非大小写敏感): DFS - 深度优先搜索 (默认) BFS - 广度优先搜索 关联控件属性: [ 无 ] console.log('DFS 搜索耗时: ' + recorder(() => text('hi').algorithm('DFS').findOnce())); console.log('BFS 搜索耗时: ' + recorder(() => text('hi')."
+        },
+        "action(...actions)": {
+          "desc": "6.2.0 Global actions { ...string[] } - 控件行为 ID returns { UiSelector } 控件行为 选择器. 筛选条件说明: 控件支持指定的全部行为参数 关联控件属性: [ actionNames / hasAction ] 一个控件可能支持多种控件行为, 如点击, 长按, 设置文本等, 每个行为对应一个控件行为 ID, 如点击的 ID 为 ACTION_CLICK, 设置文本的 ID 为 ACTION_SET_TEXT, 更多控件行为 ID 可参阅 控件节点行为 章节的 行为 ID 表格. action"
+        },
+        "filter(f)": {
+          "desc": "Global f { (w: UiObject) => boolean } - 过滤器 returns { UiSelector } 过滤器选择器, 将过滤器作为测试条件直接进行控件筛选. 筛选条件说明: 控件可通过过滤器测试条件 关联控件属性: [ 无 ] filter 选择器相当于高度自定义的条件筛选器, 它可以实现更具体更符合特定需求的控件筛选. filter(w => w.text().length >= 5); /* 筛选文本长度不小于 5 的控件. */ filter(w => w.top() < cY(0.5) && w.width() >"
+        },
+        "hasChildren(b?)": {
+          "desc": "6.2.0 Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件子节点存在状态选择器. 筛选条件说明: 控件的子节点存在状态与指定参数相符 关联控件属性: [ hasChildren / childCount ] 例如对于以下控件: /* 表示控件存在至少一个子节点, 即控件不是叶子结点. */ w.hasChildren(); // true hasChildren() 及 hasChildren(true) 均可匹配控件 w. hasChildren() "
+        },
+        "checkable(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件勾选可用性选择器. 筛选条件说明: 控件的勾选可用性与指定参数相符 关联控件属性: checkable 例如对于以下控件: /* 表示控件可被选中. */ w.checkable(); // true checkable() 及 checkable(true) 均可匹配控件 w. 拾取选择器 示例: pickup(checkable(), '@'); pickup({ checkable: [] }, '@'"
+        },
+        "checked(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件勾选状态选择器. 筛选条件说明: 控件的勾选状态与指定参数相符 关联控件属性: checked 例如对于以下控件: /* 表示控件已被选中. */ w.checked(); // true checked() 及 checked(true) 均可匹配控件 w. 拾取选择器 示例: pickup(checked(), '@'); pickup({ checked: [] }, '@'); pickup({ ch"
+        },
+        "focusable(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件聚焦可用性选择器. 筛选条件说明: 控件的聚焦可用性与指定参数相符 关联控件属性: focusable 例如对于以下控件: /* 表示控件可被聚焦. */ w.focusable(); // true focusable() 及 focusable(true) 均可匹配控件 w. 拾取选择器 示例: pickup(focusable(), '@'); pickup({ focusable: [] }, '@'"
+        },
+        "focused(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件聚焦状态选择器. 筛选条件说明: 控件的聚焦状态与指定参数相符 关联控件属性: focused 例如对于以下控件: /* 表示控件已被聚焦. */ w.focused(); // true focused() 及 focused(true) 均可匹配控件 w. 拾取选择器 示例: pickup(focused(), '@'); pickup({ focused: [] }, '@'); pickup({ fo"
+        },
+        "visibleToUser(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件对用户可见状态选择器. 筛选条件说明: 控件的对用户可见状态与指定参数相符 关联控件属性: visibleToUser 例如对于以下控件: /* 表示控件对用户可见. */ w.visibleToUser(); // true visibleToUser() 及 visibleToUser(true) 均可匹配控件 w. 拾取选择器 示例: pickup(visibleToUser(), '@'); pick"
+        },
+        "accessibilityFocused(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件获取无障碍焦点状态选择器. 筛选条件说明: 控件的获取无障碍焦点状态与指定参数相符 关联控件属性: accessibilityFocused 例如对于以下控件: /* 表示控件支持无障碍聚焦行为. */ w.accessibilityFocused(); // true accessibilityFocused() 及 accessibilityFocused(true) 均可匹配控件 w. 拾取选择器 示例"
+        },
+        "selected(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件选中状态选择器. 筛选条件说明: 控件的选中状态与指定参数相符 关联控件属性: selected 例如对于以下控件: /* 表示控件支持选中行为. */ w.selected(); // true selected() 及 selected(true) 均可匹配控件 w. 拾取选择器 示例: pickup(selected(), '@'); pickup({ selected: [] }, '@'); pic"
+        },
+        "clickable(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件点击可用性选择器. 筛选条件说明: 控件的点击可用性与指定参数相符 关联控件属性: clickable 例如对于以下控件: /* 表示控件支持点击行为. */ w.clickable(); // true clickable() 及 clickable(true) 均可匹配控件 w. 拾取选择器 示例: pickup(clickable(), '@'); pickup({ clickable: [] }, '"
+        },
+        "longClickable(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件长按可用性选择器. 筛选条件说明: 控件的长按可用性与指定参数相符 关联控件属性: longClickable 例如对于以下控件: /* 表示控件支持长按行为. */ w.longClickable(); // true longClickable() 及 longClickable(true) 均可匹配控件 w. 拾取选择器 示例: pickup(longClickable(), '@'); pickup("
+        },
+        "enabled(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件启用状态选择器. 筛选条件说明: 控件的启用状态与指定参数相符 关联控件属性: enabled 例如对于以下控件: /* 表示控件是启用的 (未被禁用的). */ w.enabled(); // true enabled() 及 enabled(true) 均可匹配控件 w. 拾取选择器 示例: pickup(enabled(), '@'); pickup({ enabled: [] }, '@'); pic"
+        },
+        "password(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件密码型状态选择器. 筛选条件说明: 控件的密码型状态与指定参数相符 关联控件属性: password 例如对于以下控件: /* 表示控件是密码型控件. */ w.password(); // true password() 及 password(true) 均可匹配控件 w. 拾取选择器 示例: pickup(password(), '@'); pickup({ password: [] }, '@'); p"
+        },
+        "scrollable(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件滚动可用性选择器. 筛选条件说明: 控件的滚动可用性与指定参数相符 关联控件属性: scrollable 例如对于以下控件: /* 表示控件可滚动. */ w.scrollable(); // true scrollable() 及 scrollable(true) 均可匹配控件 w. 拾取选择器 示例: pickup(scrollable(), '@'); pickup({ scrollable: [] }"
+        },
+        "editable(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件编辑可用性选择器. 筛选条件说明: 控件的编辑可用性与指定参数相符 关联控件属性: editable 例如对于以下控件: /* 表示控件可编辑. */ w.editable(); // true editable() 及 editable(true) 均可匹配控件 w. 拾取选择器 示例: pickup(editable(), '@'); pickup({ editable: [] }, '@'); pick"
+        },
+        "contentValid(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件内容有效状态选择器. 筛选条件说明: 控件的内容有效的状态与指定参数相符 关联控件属性: isContentValid 例如对于以下控件: /* 表示控件是内容有效的. */ w.isContentValid(); // true contentValid() 及 contentValid(true) 均可匹配控件 w. 拾取选择器 示例: pickup(contentValid(), '@'); picku"
+        },
+        "contextClickable(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件上下文点击有效性选择器. 筛选条件说明: 控件的上下文点击有效性与指定参数相符 关联控件属性: isContextClickable 例如对于以下控件: /* 表示控件支持上下文点击行为. */ w.isContextClickable(); // true contextClickable() 及 contextClickable(true) 均可匹配控件 w. 拾取选择器 示例: pickup(conte"
+        },
+        "multiLine(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件多行文本编辑有效性选择器. 筛选条件说明: 控件的多行文本编辑的有效性与指定参数相符 关联控件属性: isMultiLine 例如对于以下控件: /* 表示控件是文本可编辑的, 且支持多行编辑. */ w.isMultiLine(); // true multiLine() 及 multiLine(true) 均可匹配控件 w. 拾取选择器 示例: pickup(multiLine(), '@'); pick"
+        },
+        "dismissable(b?)": {
+          "desc": "Overload [1-2]/2 Global [ b = true ] { boolean } returns { UiSelector } 控件消隐有效性选择器. 筛选条件说明: 控件的消隐有效性与指定参数相符 关联控件属性: isDismissable 例如对于以下控件: /* 表示控件可被消隐. */ w.isDismissable(); // true dismissable() 及 dismissable(true) 均可匹配控件 w. 拾取选择器 示例: pickup(dismissable(), '@'); pickup({ dismis"
+        },
+        "depth(d)": {
+          "desc": "Global d { number } returns { UiSelector } 控件的 控件层级 深度数值选择器. 筛选条件说明: 控件的控件层级深度与指定参数相符 关联控件属性: depth 例如对于以下控件: w.depth(); // 5 depth(5) 是一个控件数值选择器, 可以匹配控件 w. 拾取选择器 示例: pickup(depth(5), '@'); pickup({ depth: 5 }, '@');"
+        },
+        "rowCount(d)": {
+          "desc": "Global d { number } returns { UiSelector } 控件的 信息集控件 的行数数值选择器. 筛选条件说明: 控件的信息集控件行数与指定参数相符 关联控件属性: rowCount 例如对于以下控件: w.rowCount(); // 5 rowCount(5) 是一个控件数值选择器, 可以匹配控件 w. 拾取选择器 示例: pickup(rowCount(5), '@'); pickup({ rowCount: 5 }, '@');"
+        },
+        "columnCount(d)": {
+          "desc": "Global d { number } returns { UiSelector } 控件深度数值选择器. 筛选条件说明: 控件的控件层级深度与指定参数相符 关联控件属性: columnCount 例如对于以下控件: w.columnCount(); // 5 columnCount(5) 是一个控件数值选择器, 可以匹配控件 w. 拾取选择器 示例: pickup(columnCount(5), '@'); pickup({ columnCount: 5 }, '@');"
+        },
+        "row(d)": {
+          "desc": "Global d { number } returns { UiSelector } 控件的 子项信息集控件 所在行的索引数值选择器. 筛选条件说明: 控件的子项信息集控件所在行的索引数值与指定参数相符 关联控件属性: row 例如对于以下控件: w.row(); // 5 row(5) 是一个控件数值选择器, 可以匹配控件 w. 拾取选择器 示例: pickup(row(5), '@'); pickup({ row: 5 }, '@');"
+        },
+        "column(d)": {
+          "desc": "Global d { number } returns { UiSelector } 控件的 子项信息集控件 所在列的索引数值选择器. 筛选条件说明: 控件的子项信息集控件所在列的索引值与指定参数相符 关联控件属性: column 例如对于以下控件: w.column(); // 5 column(5) 是一个控件数值选择器, 可以匹配控件 w. 拾取选择器 示例: pickup(column(5), '@'); pickup({ column: 5 }, '@');"
+        },
+        "rowSpan(d)": {
+          "desc": "Global d { number } returns { UiSelector } 控件的 子项信息集控件 纵跨的行数数值选择器. 筛选条件说明: 控件的子项信息集控件纵跨的行数与指定参数相符 关联控件属性: rowSpan 例如对于以下控件: w.rowSpan(); // 5 rowSpan(5) 是一个控件数值选择器, 可以匹配控件 w. 拾取选择器 示例: pickup(rowSpan(5), '@'); pickup({ rowSpan: 5 }, '@');"
+        },
+        "columnSpan(d)": {
+          "desc": "Global d { number } returns { UiSelector } 控件的 子项信息集控件 横跨的列数数值选择器. 筛选条件说明: 控件的子项信息集控件横跨的列数与指定参数相符 关联控件属性: columnSpan 例如对于以下控件: w.columnSpan(); // 5 columnSpan(5) 是一个控件数值选择器, 可以匹配控件 w. 拾取选择器 示例: pickup(columnSpan(5), '@'); pickup({ columnSpan: 5 }, '@');"
+        },
+        "drawingOrder(order)": {
+          "desc": "6.2.0 Global order { number } - 控件视图绘制次序 returns { UiSelector } 控件视图绘制次序数值选择器. 筛选条件说明: 控件视图绘制次序与指定参数相符 关联控件属性: drawingOrder 例如对于以下控件: w.drawingOrder(); // 23 drawingOrder(23) 可以匹配控件 w. 拾取选择器 示例: pickup(drawingOrder(23), '@'); pickup({ drawingOrder: 23 }, '@');"
+        },
+        "indexInParent(d)": {
+          "desc": "Global d { number } returns { UiSelector } 控件在其父控件索引数值选择器. 筛选条件说明: 控件在其父控件的索引值与指定参数相符 关联控件属性: indexInParent 例如对于以下控件: w.indexInParent(); // 5 indexInParent(5) 是一个控件数值选择器, 可以匹配控件 w. 拾取选择器 示例: pickup(indexInParent(5), '@'); pickup({ indexInParent: 5 }, '@');"
+        },
+        "childCount(d)": {
+          "desc": "6.2.0 Global d { number } returns { UiSelector } 控件子节点数量数值选择器. 筛选条件说明: 控件的子节点数量与指定参数相符 关联控件属性: childCount 例如对于以下控件: w.childCount(); // 5 childCount(5) 是一个控件数值选择器, 可以匹配控件 w. 拾取选择器 示例: pickup(childCount(5), '@'); pickup({ childCount: 5 }, '@');"
+        },
+        "minChildCount(min)": {
+          "desc": "6.2.0 Global min { number } - 控件子节点数量最小值 returns { UiSelector } 控件子节点数量数值选择器. 筛选条件说明: 控件的子节点数量与指定参数限制相符 关联控件属性: childCount 例如对于以下控件: wA.childCount(); // 0 wB.childCount(); // 3 wB.childCount(); // 5 minChildCount(2) 是一个控件数值选择器, 可以匹配控件 wB 和 wC. 拾取选择器 示例: pickup(minChildCount(2), '"
+        },
+        "maxChildCount(max)": {
+          "desc": "6.2.0 Global max { number } - 控件子节点数量最大值 returns { UiSelector } 控件子节点数量数值选择器. 筛选条件说明: 控件的子节点数量与指定参数限制相符 关联控件属性: childCount 例如对于以下控件: wA.childCount(); // 0 wB.childCount(); // 3 wB.childCount(); // 5 maxChildCount(4) 是一个控件数值选择器, 可以匹配控件 wA 和 wB. 拾取选择器 示例: pickup(maxChildCount(4), '"
+        },
+        "findOnce()": {
+          "desc": "Global Overload 1/2 A11Y returns { UiObject | null } 根据选择器条件筛选控件.筛选结果为单个控件, 不存在任何符合筛选条件的控件时, 返回 null. 特性: 阻塞筛选 - [ × ] 集合结果 - [ × ] let sel = text('hello').boundsCenterY(0.3); let w = sel.findOnce(); 上述示例中, w 表示符合筛选条件的首个控件 (可能为 null)."
+        },
+        "findOnce(index)": {
+          "desc": "Global Overload 2/2 A11Y index { number } - 控件索引 returns { UiObject | null } 根据选择器条件筛选控件.筛选结果为索引参数指定的单个控件, 不存在时返回 null. 特性: 阻塞筛选 - [ × ] 集合结果 - [ × ] let sel = text('hello').boundsCenterY(0.3); let wA = sel.findOnce(); let wB = sel.findOnce(0); let wC = sel.findOnce(4); 上述示例中, wB"
+        },
+        "exists()": {
+          "desc": "Global A11Y returns { boolean } 根据选择器条件判断是否存在满足筛选条件的控件. 相当于 UiSelector#findOnce() !== null."
+        },
+        "find()": {
+          "desc": "Global A11Y returns { UiObjectCollection } 根据选择器条件筛选全部符合筛选条件的控件.筛选结果为 控件集合, 不存在任何符合筛选条件的控件时, 返回空集合. 特性: 阻塞筛选 - [ × ] 集合结果 - [ √ ] let sel = text('hello').boundsCenterY(0.3); let wc = sel.find(); wc.forEach(w => console.log(w.centerY())); 上述示例中, wc 表示符合筛选条件的控件集合."
+        },
+        "findOne(timeout)": {
+          "desc": "Global Overload 1/2 A11Y Non-UI returns { UiObject | null } 根据选择器条件持续筛选控件, 直到出现符合筛选条件的控件或筛选超时.筛选结果为单个控件, 指定时限内不存在任何符合筛选条件的控件时, 返回 null. 特性: 阻塞筛选 - [ √ ] 集合结果 - [ × ] let sel = text('hello').boundsCenterY(0.3); let w = sel.findOne(3e3); /* 3000 毫秒, 即 3 秒. */ console.log(w.centerY("
+        },
+        "findOne()": {
+          "desc": "Global Overload 2/2 A11Y Non-UI DEPRECATED returns { UiObject } 根据选择器条件持续筛选控件, 直到出现符合筛选条件的控件.意味着此方法可能导致脚本 永久阻塞.筛选结果为单个控件. 特性: 阻塞筛选 - [ √ ] 集合结果 - [ × ] 此方法相当于 UiSelector#findOne(-1).因 findOne() 易造成歧义及混淆, 因此被弃用, 建议使用 findOne(-1) 或 untilFindOne() 替代. let sel = text('hello').boundsC"
+        },
+        "untilFindOne()": {
+          "desc": "Global A11Y Non-UI returns { UiObject } 根据选择器条件持续筛选控件, 直到出现符合筛选条件的控件.意味着此方法可能导致脚本 永久阻塞.筛选结果为单个控件. 特性: 阻塞筛选 - [ √ ] 集合结果 - [ × ] 此方法相当于 UiSelector#findOne(-1). let sel = text('hello').boundsCenterY(0.3); let w = sel.untilFindOne(); console.log(w.centerY()); 上述示例中, w 表示符合筛选条件的首个控件."
+        },
+        "untilFind()": {
+          "desc": "Global A11Y Non-UI returns { UiObjectCollection } 根据选择器条件持续筛选控件, 直到出现符合筛选条件的控件.意味着此方法可能导致脚本 永久阻塞.筛选结果为控件集合. 特性: 阻塞筛选 - [ √ ] 集合结果 - [ √ ] let sel = text('hello').boundsCenterY(0.3); let wc = sel.untilFind(); console.log(wc.length); 上述示例中, w 表示符合筛选条件的首个控件.第三行 console.log(wc.length"
+        },
+        "waitFor()": {
+          "desc": "Global A11Y Non-UI DEPRECATED returns { UiObjectCollection } 根据选择器条件持续筛选控件, 直到出现符合筛选条件的控件.意味着此方法可能导致脚本 永久阻塞.筛选结果为控件集合. 特性: 阻塞筛选 - [ √ ] 集合结果 - [ √ ] UiSelector#untilFind 的别名方法. 因 waitFor() 易造成歧义及混淆, 因此被弃用, 建议使用 untilFind() 替代."
+        },
+        "performAction(action, ...arguments)": {
+          "desc": "Global A11Y action { number } - 行为的唯一标志符 (Action ID) arguments { ...ActionArgument[] } - 行为参数, 用于给行为传递参数 returns { boolean } - 是否行为已执行且执行过程中无异常"
+        },
+        "click()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 点击 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险, 因此此方法不建议使用. 注: 此方法不是全局的, 它被 automator.click 替代."
+        },
+        "longClick()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 长按 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险, 因此此方法不建议使用. 注: 此方法不是全局的, 它被 automator.longClick 替代."
+        },
+        "accessibilityFocus()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 获取无障碍焦点 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "clearAccessibilityFocus()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 清除无障碍焦点 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "focus()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 获取焦点 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "clearFocus()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 清除焦点 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "dragStart()": {
+          "desc": "6.2.0 Global A11Y API>=32 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 拖放开始 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "dragDrop()": {
+          "desc": "6.2.0 Global A11Y API>=32 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 拖放放下 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "dragCancel()": {
+          "desc": "6.2.0 Global A11Y API>=32 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 拖放取消 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "imeEnter()": {
+          "desc": "6.2.0 Global A11Y API>=30 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 输入法 ENTER 键 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "moveWindow(x, y)": {
+          "desc": "6.2.0 Global A11Y API>=26 x { number } - X 坐标 y { number } - Y 坐标 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 移动窗口到新位置 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "nextAtMovementGranularity(granularity, isExtendSelection)": {
+          "desc": "6.2.0 Global A11Y granularity { number } - 粒度 isExtendSelection { boolean } - 是否扩展选则文本 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 按粒度移至下一位置 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "nextHtmlElement(element)": {
+          "desc": "6.2.0 Global A11Y element { string } - 元素名称 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 按元素移至下一位置 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "pageLeft()": {
+          "desc": "6.2.0 Global A11Y API>=29 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 使视窗左移的翻页 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "pageUp()": {
+          "desc": "6.2.0 Global A11Y API>=29 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 使视窗上移的翻页 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "pageRight()": {
+          "desc": "6.2.0 Global A11Y API>=29 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 使视窗右移的翻页 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "pageDown()": {
+          "desc": "6.2.0 Global A11Y API>=29 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 使视窗下移的翻页 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "pressAndHold()": {
+          "desc": "6.2.0 Global A11Y API>=30 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 按住 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "previousAtMovementGranularity(granularity, isExtendSelection)": {
+          "desc": "6.2.0 Global A11Y granularity { number } - 粒度 isExtendSelection { boolean } - 是否扩展选则文本 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 按粒度移至上一位置 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "previousHtmlElement(element)": {
+          "desc": "6.2.0 Global A11Y element { string } - 元素名称 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 按元素移至上一位置 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "showTextSuggestions()": {
+          "desc": "6.2.0 Global A11Y API>=33 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 显示文本建议 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "showTooltip()": {
+          "desc": "6.2.0 Global A11Y API>=28 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 显示工具提示信息 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "hideTooltip()": {
+          "desc": "6.2.0 Global A11Y API>=28 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 隐藏工具提示信息 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "show()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 显示在视窗内 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "dismiss()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 消隐 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "copy()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 复制文本 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "cut()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 剪切文本 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "paste()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 粘贴文本 ] 行为. 当使用全局方法 paste() 时, 相当于 untilFind().paste(), untilFind() 前无筛选条件, 因此 untilFind() 将得到窗口全部控件的集合, 集合中的所有控件将全部执行一次 paste().然而实际执行全局方法 paste() 时, 往往只有一个控件执行了粘贴行为, 并非所有控件都执行一遍.这是因为控件 w"
+        },
+        "select()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 选中 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "expand()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 展开 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "collapse()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 折叠 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "scrollLeft()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 使视窗左移的滚动 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "scrollUp()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 使视窗上移的滚动 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险, 因此此方法不建议使用. 注: 此方法不是全局的, 它被 automator.scrollUp 替代."
+        },
+        "scrollRight()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 使视窗右移的滚动 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "scrollDown()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 使视窗下移的滚动 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险, 因此此方法不建议使用. 注: 此方法不是全局的, 它被 automator.scrollDown 替代."
+        },
+        "scrollForward()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 使视窗前移的滚动 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "scrollBackward()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 使视窗后移的滚动 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "scrollTo(row, column)": {
+          "desc": "Global A11Y row { number } - 行序数 column { number } - 列序数 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 将指定位置滚动至视窗内 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "contextClick()": {
+          "desc": "Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 上下文点击 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "setText(text)": {
+          "desc": "A11Y text { string } - 文本 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 设置文本 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险, 因此此方法不建议使用. 注: 此方法不是全局的, 它被 automator.setText 替代."
+        },
+        "setSelection(start, end)": {
+          "desc": "Global A11Y start { number } - 开始位置 end { number } - 结束位置 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 选择文本 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "clearSelection()": {
+          "desc": "6.2.0 Global A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 取消选择文本 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "setProgress(progress)": {
+          "desc": "Global A11Y progress { number } - 进度值 returns { boolean } - 是否行为已全部执行且执行过程中无异常 根据选择器条件, 使用 untilFind 筛选得到控件集合, 对集合执行 [ 设置进度值 ] 行为. 因 选择器行为 存在潜在的永久阻塞风险且全局行为缺少针对性, 因此此方法不建议使用."
+        },
+        "plus(selector)": {
+          "desc": "6.5.0 selector { UiSelector } - 待拼接的选择器 returns { UiSelector } - 拼接后的新选择器 选择器拼接, 不改变原选择器. let selA = text('A').minTop(0.5); let selB = desc('B').maxHeight(0.5); let selPlused = selA.plus(selB); console.log(selPlused); // text(\"A\").minTop(0.5).desc(\"B\").maxHeight(0.5) console.log("
+        },
+        "append(selector)": {
+          "desc": "6.5.0 selector { UiSelector } - 待拼接的选择器 returns { UiSelector } - 拼接后的新选择器 选择器拼接, 且改变原选择器. 是一种 可变方法 (mutable method). let selA = text('A').minTop(0.5); let selB = desc('B').maxHeight(0.5); let selPlused = selA.append(selB); console.log(selPlused); // text(\"A\").minTop(0.5).desc(\"B\""
+        },
+        "pickup()": {
+          "desc": "6.2.0 Global Overload 1/17 A11Y returns { UiObject | null } 无条件拾取器, 相当于 findOnce(), 此时得到的控件通常是活动窗口 depth 为 0 的控件. pickup().depth(); // 0"
+        },
+        "pickup(selector)": {
+          "desc": "6.2.0 Global Overload 2/17 A11Y selector { PickupSelector } - 混合选择器参数 returns { any } - 筛选结果 相当于 selector.findOnce(). selector 参数支持 单一型选择器 (经典选择器 / 内容选择器 / 对象选择器) 和 混合型选择器: /* 经典选择器参数. */ let selClassic = text('abc').clickable().centerX(0.5).boundsInside(0.2, 0.05, -1, -1).action"
+        },
+        "pickup(selector, result)": {
+          "desc": "6.2.0 Global Overload 3/17 A11Y selector { PickupSelector } - 混合选择器参数 result { PickupResult } - 结果筛选参数 returns { any } - 筛选结果 对 selector.findOnce() 根据 result 参数进行 结果筛选 或 参化调用. /* 结果筛选 - 文本. */ pickup(textMatch(/ab?.+/), 'text'); /* 返回符合筛选条件控件的文本, 无符合条件的控件时返回空字符串 (\"\") . */ /* 结果筛选"
+        },
+        "pickup(selector, compass)": {
+          "desc": "6.2.0 Global Overload 4/17 A11Y selector { PickupSelector } - 混合选择器参数 compass { DetectCompass } - 控件罗盘参数 returns { any } - 筛选结果 对 selector.findOnce() 进行 罗盘定位. pickup(text('abc'), 'p3'); /* 空指针安全. */ text('abc').findOnce().parent().parent().parent(); /* 效果同上, 但存在潜在的空指针异常. */"
+        },
+        "pickup(selector, compass, result)": {
+          "desc": "6.2.0 Global Overload 5/17 A11Y selector { PickupSelector } - 混合选择器参数 compass { DetectCompass } - 控件罗盘参数 result { PickupResult } - 结果筛选参数 returns { any } - 筛选结果 对 selector.findOnce() 进行 罗盘定位 后, 再进行 结果筛选 或 参化调用. pickup(text('abc'), 'p3', 'click'); /* 空指针安全. */ text('abc').findOnce"
+        },
+        "pickup(root, selector)": {
+          "desc": "6.2.0 Global Overload 6/17 A11Y root { UiObject } - 筛选根节点参数 selector { PickupSelector } - 混合选择器参数 returns { any } - 筛选结果 以 root 参数指定的控件为根节点, 执行 selector.findOnce() 筛选. let w = text('abc').findOnce(); pickup(w, 'xyz'); /* 在 w 控件的所有子孙节点中筛选内容为 'xyz' 的控件. */ 参阅: pickup(selector)"
+        },
+        "pickup(root, selector, result)": {
+          "desc": "6.2.0 Global Overload 7/17 A11Y root { UiObject } - 筛选根节点参数 selector { PickupSelector } - 混合选择器参数 result { PickupResult } - 结果筛选参数 returns { any } - 筛选结果 以 root 参数指定的控件为根节点, 对 selector.findOnce() 根据 result 参数进行 结果筛选 或 参化调用. let w = text('abc').findOnce(); pickup(w, 'xyz', 'height"
+        },
+        "pickup(root, selector, compass)": {
+          "desc": "6.2.0 Global Overload 8/17 A11Y root { UiObject } - 筛选根节点参数 selector { PickupSelector } - 混合选择器参数 compass { DetectCompass } - 控件罗盘参数 returns { any } - 筛选结果 以 root 参数指定的控件为根节点, 对 selector.findOnce() 进行 罗盘定位. let w = text('abc').findOnce(); pickup(w, 'xyz', 'p2'); /* 在 w 控件的所有子孙节点中"
+        },
+        "pickup(root, selector, compass, result)": {
+          "desc": "6.2.0 Global Overload 9/17 A11Y root { UiObject } - 筛选根节点参数 selector { PickupSelector } - 混合选择器参数 compass { DetectCompass } - 控件罗盘参数 result { PickupResult } - 结果筛选参数 returns { any } - 筛选结果 以 root 参数指定的控件为根节点, 对 selector.findOnce() 进行 罗盘定位 后, 再进行 结果筛选 或 参化调用. let w = text('abc').f"
+        },
+        "pickup(selector, callback)": {
+          "desc": "6.2.0 Global Overload 10/17 A11Y selector { PickupSelector } - 混合选择器参数 callback { (o: any) => R } - 筛选回调参数 returns { R } 对 pickup(selector) 增加回调处理, 将回调函数的返回值 (undefined 除外) 作为最终结果. 当回调函数返回 undefined 时, 则将拾取器的结果作为最终结果. pickup(text('abc'), (o) => { if (o !== null) { console.log(`已找"
+        },
+        "pickup(selector, result, callback)": {
+          "desc": "6.2.0 Global Overload 11/17 A11Y selector { PickupSelector } - 混合选择器参数 result { PickupResult } - 结果筛选参数 callback { (o: any) => R } - 筛选回调参数 returns { any } - 筛选结果 对 pickup(selector, result) 增加回调处理, 将回调函数的返回值 (undefined 除外) 作为最终结果. 当回调函数返回 undefined 时, 则将拾取器的结果作为最终结果. pickup(click"
+        },
+        "pickup(selector, compass, callback)": {
+          "desc": "6.2.0 Global Overload 12/17 A11Y selector { PickupSelector } - 混合选择器参数 compass { DetectCompass } - 控件罗盘参数 callback { (o: any) => R } - 筛选回调参数 returns { any } - 筛选结果 对 pickup(selector, compass) 增加回调处理, 将回调函数的返回值 (undefined 除外) 作为最终结果. 当回调函数返回 undefined 时, 则将拾取器的结果作为最终结果. pickup(te"
+        },
+        "pickup(selector, compass, result, callback)": {
+          "desc": "6.2.0 Global Overload 13/17 A11Y selector { PickupSelector } - 混合选择器参数 compass { DetectCompass } - 控件罗盘参数 result { PickupResult } - 结果筛选参数 callback { (o: any) => R } - 筛选回调参数 returns { any } - 筛选结果 以 root 参数指定的控件为根节点, 对 pickup(selector, compass, result) 增加回调处理, 将回调函数的返回值 (undefin"
+        },
+        "pickup(root, selector, callback)": {
+          "desc": "6.2.0 Global Overload 14/17 A11Y root { UiObject } - 筛选根节点参数 selector { PickupSelector } - 混合选择器参数 callback { (o: any) => R } - 筛选回调参数 returns { R } 对 pickup(selector) 增加回调处理, 将回调函数的返回值 (undefined 除外) 作为最终结果. 当回调函数返回 undefined 时, 则将拾取器的结果作为最终结果. /* w 将作为根节点. */ /* 也可使用 pickup({de"
+        },
+        "pickup(root, selector, result, callback)": {
+          "desc": "6.2.0 Global Overload 15/17 A11Y root { UiObject } - 筛选根节点参数 selector { PickupSelector } - 混合选择器参数 result { PickupResult } - 结果筛选参数 callback { (o: any) => R } - 筛选回调参数 returns { any } - 筛选结果 以 root 参数指定的控件为根节点, 对 pickup(selector, result) 增加回调处理, 将回调函数的返回值 (undefined 除外) 作为最终结果. 当"
+        },
+        "pickup(root, selector, compass, callback)": {
+          "desc": "6.2.0 Global Overload 16/17 A11Y root { UiObject } - 筛选根节点参数 selector { PickupSelector } - 混合选择器参数 compass { DetectCompass } - 控件罗盘参数 callback { (o: any) => R } - 筛选回调参数 returns { any } - 筛选结果 以 root 参数指定的控件为根节点, 对 pickup(selector, compass) 增加回调处理, 将回调函数的返回值 (undefined 除外) 作为最终结果"
+        },
+        "pickup(root, selector, compass, result, callback)": {
+          "desc": "6.2.0 Global Overload 17/17 A11Y root { UiObject } - 筛选根节点参数 selector { PickupSelector } - 混合选择器参数 compass { DetectCompass } - 控件罗盘参数 result { PickupResult } - 结果筛选参数 callback { (o: any) => R } - 筛选回调参数 returns { any } - 筛选结果 以 root 参数指定的控件为根节点, 对 pickup(selector, compass, result"
+        }
+      }
+    },
+    "uiObjectType": {
+      "methods": {
+        "parent(i?)": {
+          "desc": "[6.3.3] A11Y Overload [1-2]/2 [ i = 1 ] { number } - 相对级数 returns { UiObject | null } 返回其父控件. 当指定级数 i 时, 返回其对应级数的父控件. i 为 0 时, 返回控件自身,i 为正整数时, 返回第 i 级父控件,i 为负数时, 将抛出异常. let w = pickup(/.+/); w.parent(); w.parent(1); /* 同上. */ w.compass('p'); /* 同上. */ detect(w, 'p'); /* 同上. */ w."
+        },
+        "child(i)": {
+          "desc": "[6.3.3] A11Y i { number } - 索引 returns { UiObject | null } 返回其索引为 i 的子控件. i 为正整数或 0, 返回正数索引子控件,i 为负整数, 返回倒数索引子控件, let w = pickup(/.+/); w.child(3); w.compass('c3'); /* 同上. */ detect(w, 'c3'); /* 同上. */ w.child(3).child(1); w.compass('c3c1'); /* 同上. */ detect(w, 'c3>1'); /* 同上. */"
+        },
+        "firstChild()": {
+          "desc": "6.3.3 A11Y returns { UiObject } 返回第一个子控件. 相当于 child(0)."
+        },
+        "lastChild()": {
+          "desc": "6.3.3 A11Y returns { UiObject } 返回最后一个子控件. 相当于 child(-1)."
+        },
+        "childCount()": {
+          "desc": "A11Y returns { number } 返回当前节点的子控件数量. 别名属性或方法: [m#] getChildCount"
+        },
+        "hasChildren()": {
+          "desc": "6.2.0 A11Y returns { boolean } 返回当前节点是否有子节点. 相当于 childCount() > 0."
+        },
+        "children()": {
+          "desc": "A11Y returns { UiObjectCollection } 返回当前节点的子控件集合. let cc = pickup({ filter: w => w.children().length > 5 }, 'children'); console.log(cc.length); /* e.g. 10 */ cc.forEach((w) => { let content = w.content(); content && console.log(content); }) 如需返回当前节点下的所有子孙控件集合, 可使用 UiObject#find("
+        },
+        "sibling(i)": {
+          "desc": "6.3.3 A11Y i { number } - 索引 returns { UiObject | null } 返回其索引为 i 的兄弟控件. i 为正整数或 0, 返回正数索引兄弟控件,i 为负整数, 返回倒数索引兄弟控件, 当 i 与 indexInParent() 相同时, 返回其自身. let w = pickup(/.+/); w.sibling(0); /* 第 1 (索引为 0) 的兄弟控件. */ w.compass('s0'); /* 同上. */ detect(w, 's0'); /* 同上. */ w.sibling(-2); /"
+        },
+        "firstSibling()": {
+          "desc": "6.3.3 A11Y returns { UiObject } 返回第一个兄弟控件 (可能为自身). 相当于 sibling(0)."
+        },
+        "lastSibling()": {
+          "desc": "6.3.3 A11Y returns { UiObject } 返回最后一个兄弟控件 (可能为自身). 相当于 sibling(-1)."
+        },
+        "offset(i)": {
+          "desc": "6.3.3 A11Y i { number } - 索引偏移量 returns { UiObject | null } 返回其索引偏移量为 i 的兄弟控件. i 为正整数, 返回后向兄弟控件,i 为负整数, 返回前向兄弟控件,i 为 0, 返回当前控件自身. let w = pickup(/.+/); w.offset(3); w.compass('s>3'); /* 同上. */ detect(w, 's>3'); /* 同上. */ w.offset(-2); w.compass('s<2'); /* 同上. */ detect(w, 's<2');"
+        },
+        "nextSibling()": {
+          "desc": "6.3.3 A11Y returns { UiObject | null } 返回后一个兄弟控件. 相当于 offset(1)."
+        },
+        "previousSibling()": {
+          "desc": "6.3.3 A11Y returns { UiObject | null } 返回前一个兄弟控件. 相当于 offset(-1)."
+        },
+        "siblingCount()": {
+          "desc": "6.3.3 A11Y returns { number } 返回当前节点的兄弟控件总数量 (含自身). siblingCount 返回一个总是大于等于 1 的数字."
+        },
+        "isSingleton()": {
+          "desc": "6.3.3 A11Y returns { boolean } 返回当前节点是否为独身节点, 即除自身外没有其他兄弟节点. 相当于 siblingCount() === 1."
+        },
+        "siblings()": {
+          "desc": "6.3.3 A11Y returns { UiObjectCollection } 返回当前节点的兄弟控件集合 (含自身)."
+        },
+        "indexInParent()": {
+          "desc": "A11Y returns { number } 返回当前节点在其父控件的索引值. /* 例如 p 控件有 3 个子控件 (a, b, c). */ a.indexInParent(); // 0 p.child(0); /* 对应 a. */ console.log(c.indexInParent()); // 2 p.child(2); /* 对应 c. */ 方法 indexInParent 通常用于访问临近或相对位置的兄弟节点: /* 例如 p 控件有 3 个子控件 (a, b, c). */ /* c 是 b 的相邻兄弟节点 (相对索引为 1)."
+        },
+        "find()": {
+          "desc": "Overload 1/2 A11Y returns { UiObjectCollection } 以当前节点作为根节点, 返回其所有的子孙控件集合. 与 children 方法不同, w.children() 返回子控件集合, 而 w.find() 返回所有子孙控件集合. let root = depth(0).findOnce(); console.log(root.find().length); // e.g. 500 console.log(root.children().length); // e.g. 2 子孙控件集合中包含根节点本身: /* "
+        },
+        "find(selector)": {
+          "desc": "Overload 2/2 A11Y selector { selector } - 选择器 returns { UiObjectCollection } 以当前节点作为根节点, 返回其所有满足选择器筛选条件的子孙控件集合. /* 找出 w 控件下所有符合有效内容长度不小于 10 的子孙控件集合. */ console.log(w.find(contentMatch(/\\s*.{10,}\\s*/)));"
+        },
+        "findOne(selector)": {
+          "desc": "A11Y selector { selector } - 选择器 returns { UiObject } 以当前节点作为根节点, 在其所有子孙控件中找出一个满足选择器筛选条件的控件. /* 找出 w 子孙控件中符合有效内容长度不小于 10 的一个控件. */ console.log(w.findOne(contentMatch(/\\s*.{10,}\\s*/)));"
+        },
+        "bounds()": {
+          "desc": "A11Y returns { AndroidRect } 方法 boundsInScreen 的别名. 返回一个 控件矩形 (Rect), 表示控件在屏幕的相对位置及空间范围. let bounds = contentMatch(/.+/).findOnce().bounds(); console.log(bounds); // e.g. Rect(0, 48 - 112, 160) 别名属性或方法: [m#] boundsInScreen"
+        },
+        "boundsInScreen()": {
+          "desc": "A11Y returns { AndroidRect } 返回一个 控件矩形 (Rect), 表示控件在屏幕的相对位置及空间范围. let bounds = contentMatch(/.+/).findOnce().boundsInScreen(); console.log(bounds); // e.g. Rect(0, 48 - 112, 160) 别名属性或方法: [m#] bounds"
+        },
+        "boundsInParent()": {
+          "desc": "A11Y DEPRECATED returns { AndroidRect } 返回一个 控件矩形 (Rect), 表示控件于其父控件的相对位置及空间范围. 因其父控件实际上是 View#getParentForAccessibility() 的结果, 而非此控件的 viewParent, 所以得到的结果是不可靠的. let bounds = contentMatch(/.+/).findOnce().boundsInParent(); console.log(bounds); // e.g. Rect(0, 0 - 112, 112)"
+        },
+        "boundsLeft()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形左边界距屏幕左边缘的像素距离. let w = pickup(/.+/); console.log(w.bounds()); // e.g. Rect(0, 48 - 112, 160) console.log(w.bounds().left); // e.g. 0 console.log(w.boundsLeft()); // e.g. 0 console.log(w.left()); // e.g. 0"
+        },
+        "boundsTop()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形上边界距屏幕上边缘的像素距离. let w = pickup(/.+/); console.log(w.bounds()); // e.g. Rect(0, 48 - 112, 160) console.log(w.bounds().top); // e.g. 48 console.log(w.boundsTop()); // e.g. 48 console.log(w.top()); // e.g. 48"
+        },
+        "boundsRight()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形右边界距屏幕左边缘的像素距离. let w = pickup(/.+/); console.log(w.bounds()); // e.g. Rect(0, 48 - 112, 160) console.log(w.bounds().right); // e.g. 112 console.log(w.right()); // e.g. 112 console.log(w.boundsRight()); // e.g. 112"
+        },
+        "boundsBottom()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形下边界距屏幕上边缘的像素距离. let w = pickup(/.+/); console.log(w.bounds()); // e.g. Rect(0, 48 - 112, 160) console.log(w.bounds().bottom); // e.g. 160 console.log(w.bottom()); // e.g. 160 console.log(w.boundsBottom()); // e.g. 160"
+        },
+        "boundsWidth()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形的宽度. let w = pickup(/.+/); console.log(w.bounds()); // e.g. Rect(0, 48 - 112, 160) console.log(w.bounds().width()); // e.g. 112 console.log(w.boundsWidth()); // e.g. 112 console.log(w.right() - w.left()); // e.g. 112"
+        },
+        "boundsHeight()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形的高度. let w = pickup(/.+/); console.log(w.bounds()); // e.g. Rect(0, 48 - 112, 160) console.log(w.bounds().height()); // e.g. 112 console.log(w.boundsHeight()); // e.g. 112 console.log(w.bottom() - w.top()); // e.g. 112"
+        },
+        "boundsCenterX()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形的中心 X 坐标 (中心点距屏幕左边缘的像素距离). 该坐标为整数, 非整数数值将按 向下取整 处理, 因此会损失精度. 如需保留精度, 可使用 boundsExactCenterX. let wA = pickup(/.+/); console.log(wA.bounds()); // e.g. Rect(0, 48 - 112, 160) console.log(wA.bounds().centerX()); // e.g. 56 console.log(wA.boundsCen"
+        },
+        "boundsExactCenterX()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形的中心 X 坐标 (中心点距屏幕左边缘的像素距离). 该坐标将保留精度 (可能为非整数), 如需返回整数结果, 可使用 boundsCenterX. let wA = pickup(/.+/); console.log(wA.bounds()); // e.g. Rect(0, 48 - 112, 160) console.log(wA.bounds().exactCenterX()); // e.g. 56 console.log(wA.boundsExactCenterX());"
+        },
+        "boundsCenterY()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形的中心 Y 坐标 (中心点距屏幕上边缘的像素距离). 该坐标为整数, 非整数数值将按 向下取整 处理, 因此会损失精度. 如需保留精度, 可使用 boundsExactCenterY. let wA = pickup(/.+/); console.log(wA.bounds()); // e.g. Rect(0, 48 - 112, 160) console.log(wA.bounds().centerY()); // e.g. 104 console.log(wA.boundsCe"
+        },
+        "boundsExactCenterY()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形的中心 Y 坐标 (中心点距屏幕上边缘的像素距离). 该坐标将保留精度 (可能为非整数), 如需返回整数结果, 可使用 boundsCenterY. let wA = pickup(/.+/); console.log(wA.bounds()); // e.g. Rect(0, 48 - 112, 160) console.log(wA.bounds().exactCenterY()); // e.g. 104 console.log(wA.boundsExactCenterY())"
+        },
+        "left()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形左边界距屏幕左边缘的像素距离. UiObject#boundsLeft 的别名方法."
+        },
+        "top()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形上边界距屏幕上边缘的像素距离. UiObject#boundsTop 的别名方法."
+        },
+        "right()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形右边界距屏幕左边缘的像素距离. UiObject#boundsRight 的别名方法."
+        },
+        "bottom()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形下边界距屏幕上边缘的像素距离. UiObject#boundsBottom 的别名方法."
+        },
+        "width()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形的宽度. UiObject#boundsWidth 的别名方法."
+        },
+        "height()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形的高度. UiObject#boundsHeight 的别名方法."
+        },
+        "centerX()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形的中心 X 坐标 (中心点距屏幕左边缘的像素距离). UiObject#boundsCenterX 的别名方法."
+        },
+        "exactCenterX()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形的中心 X 坐标 (中心点距屏幕左边缘的像素距离). UiObject#boundsExactCenterX 的别名方法."
+        },
+        "centerY()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形的中心 Y 坐标 (中心点距屏幕上边缘的像素距离). UiObject#boundsCenterY 的别名方法."
+        },
+        "exactCenterY()": {
+          "desc": "6.2.0 A11Y returns { number } 返回控件矩形的中心 Y 坐标 (中心点距屏幕上边缘的像素距离). UiObject#boundsExactCenterY 的别名方法."
+        },
+        "point()": {
+          "desc": "6.2.0 A11Y returns { OpenCVPoint } 返回控件矩形的中心点 (Point). 该中心点坐标由 exactCenterX 和 exactCenterY 计算获得, 因此会保留精度. 是 center 的别名方法. let wA = pickup(/.+/); console.log(wA.bounds()); // e.g. Rect(0, 0 - 10, 12) console.log(wA.point()); // e.g. {5.0, 6.0} console.log(wA.point().x); // e.g. 5 "
+        },
+        "center()": {
+          "desc": "6.4.2 A11Y returns { OpenCVPoint } 返回控件矩形的中心点 (Point). 该中心点坐标由 exactCenterX 和 exactCenterY 计算获得, 因此会保留精度. 是 point 的别名方法. let wA = pickup(/.+/); console.log(wA.bounds()); // e.g. Rect(0, 0 - 10, 12) console.log(wA.center()); // e.g. {5.0, 6.0} console.log(wA.center().x); // e.g. 5"
+        },
+        "size()": {
+          "desc": "6.2.0 A11Y returns { OpenCVSize } 返回控件矩形的尺寸 (Size). let w = pickup(/.+/); console.log(w.bounds()); // e.g. Rect(0, 0 - 10, 12) console.log(w.size()); // e.g. 10x12 console.log(w.size().width); // e.g. 10 console.log(w.size().height); // e.g. 12"
+        },
+        "clickBounds(offsetX?, offsetY?)": {
+          "desc": "6.2.0 Overload [1-3]/3 A11Y [ offsetX = 0 ] { number } - X 坐标偏移量 (支持负值及百分率) [ offsetY = 0 ] { number } - Y 坐标偏移量 (支持负值及百分率) returns { boolean } - 是否点击行为已执行且执行过程中无异常 点击控件矩形的中心点坐标. 点击操作借助 automator.click(x, y) 完成, 此操作需要启用无障碍服务. let w = pickup(/.+/); console.log(w.bounds()); // e.g."
+        },
+        "id()": {
+          "desc": "A11Y returns { string | null } 返回节点的 ID 资源全称 (Fully-Qualified ID Resource Name). 若 ID 不存在, 返回 null. 安卓资源全称格式为 package:type/entry, 即 包名:类型/资源项.ID 资源全称的 类型 为 id.一个有效的 ID 资源全称: com.test:id/some_entry. console.log(idMatch(/.+/).findOnce().id()); // e.g. org.autojs.autojs6:id/action_b"
+        },
+        "fullId()": {
+          "desc": "6.2.0 A11Y returns { string | null } 返回节点的 ID 资源全称 (Fully-Qualified ID Resource Name). 若 ID 不存在, 返回 null. UiObject#id 的别名方法."
+        },
+        "idEntry()": {
+          "desc": "6.2.0 A11Y returns { string | null } 返回节点的 ID 资源项名称 (ID Resource Entry Name). 安卓资源全称格式为 package:type/entry, 即 包名:类型/资源项.例如对于 ID 资源全称 com.test:id/some_entry, 其 ID 资源项名称为 some_entry. /* ID 资源全称. */ console.log(idMatch(/.+/).findOnce().id()); // e.g. org.autojs.autojs6:id/action_bar"
+        },
+        "simpleId()": {
+          "desc": "6.2.0 A11Y returns { string | null } 返回节点的 ID 资源项名称 (ID Resource Entry Name). 若 ID 不存在, 返回 null. UiObject#idEntry 的别名方法."
+        },
+        "idHex()": {
+          "desc": "A11Y returns { string | null } 返回节点的 ID 资源全称 的 资源 ID 十六进制字符串值, 简称 ID 资源十六进制代表值. 获取 ID 资源全称 对应的 资源 ID 将 资源 ID 的十六进制值以 0x 作为前缀进行组合 返回组合的字符串值 若 ID 不存在, 返回 null. console.log(idMatch(/explorer_item_list/).findOnce().idHex()); /* e.g. 0x7f090117 */"
+        },
+        "text()": {
+          "desc": "A11Y returns { string } 返回控件文本内容. 若文本内容不存在, 返回空字符串. 出于保护隐私目的, isPassword() 返回 true 的密码类型控件, text() 将返回空字符串. console.log(textMatch(/.+/).findOnce().text()); /* e.g. hello */ 别名属性或方法: [m#] getText"
+        },
+        "desc()": {
+          "desc": "A11Y returns { string | null } 返回控件的内容描述标签. 若内容描述标签容不存在, 返回 null. 内容描述标签可以帮助需要无障碍服务的用户 (如视力障碍人群等) 理解当前控件的用途或说明.如 TalkBack 开启后可以朗读控件的内容描述标签, 对于理解那些没有文本内容的控件尤其重要. console.log(descMatch(/.+/).findOnce().desc()); /* e.g. Restart icon */ 别名属性或方法: [m#] getContentDescription"
+        },
+        "content()": {
+          "desc": "A11Y returns { string } 返回控件内容 (包括内容描述标签或本文内容). 若无内容, 返回空字符串. content 方法相当于 w.desc() || w.text(), 即优先获取 desc 返回的内容, 若为 null, 继续获取 text 返回的内容. console.log(contentMatch(/.+/).findOnce().content()); /* e.g. Avatar */"
+        },
+        "className()": {
+          "desc": "A11Y returns { string | null } 返回控件的类名. 若如类名, 返回 null. console.log(classNameMatch(/.+/).findOnce().className()); /* e.g. android.widget.EditText */ 常见类名: android.view.View android.view.ViewGroup android.widget.ImageView android.widget.ImageButton android.widget.Button android.wid"
+        },
+        "packageName()": {
+          "desc": "A11Y returns { string | null } 返回控件的包名. 若如包名, 返回 null. console.log(packageNameMatch(/.+/).findOnce().packageName()); /* e.g. org.autojs.autojs6 */ 别名属性或方法: [m#] getPackageName"
+        },
+        "depth()": {
+          "desc": "A11Y returns { number } 返回 控件层级 深度. 顶层控件 (只有一个) 的深度值为 0, 次级控件 (可能有多个) 的深度值全部为 1, 以此类推. console.log(findOnce().depth()); // 0 console.log(contentMatch(/.+/).depth()); /* e.g. 5 */"
+        },
+        "checkable()": {
+          "desc": "A11Y returns { boolean } 返回控件是否可勾选. 别名属性或方法: [m#] isCheckable 关联属性或方法: 检查状态 [m#] checked (isChecked) 检查可用性 [m#] checkable (isCheckable)"
+        },
+        "checked()": {
+          "desc": "A11Y returns { boolean } 返回控件是否已勾选. 别名属性或方法: [m#] isChecked 关联属性或方法: 检查状态 [m#] checked (isChecked) 检查可用性 [m#] checkable (isCheckable)"
+        },
+        "focusable()": {
+          "desc": "A11Y returns { boolean } 返回控件是否可聚焦. 别名属性或方法: [m#] isFocusable 关联属性或方法: 检查状态 [m#] focused (isFocused) 检查可用性 [m#] focusable (isFocusable)"
+        },
+        "focused()": {
+          "desc": "A11Y returns { boolean } 返回控件是否已聚焦. 别名属性或方法: [m#] isFocused 关联属性或方法: 检查状态 [m#] focused (isFocused) 检查可用性 [m#] focusable (isFocusable)"
+        },
+        "visibleToUser()": {
+          "desc": "A11Y returns { boolean } 返回控件是否对用户可见. 别名属性或方法: [m#] isVisibleToUser"
+        },
+        "accessibilityFocused()": {
+          "desc": "A11Y returns { boolean } 返回控件是否已获取无障碍焦点. 别名属性或方法: [m#] isAccessibilityFocused 关联属性或方法: 检查状态 [m#] accessibilityFocused (isAccessibilityFocused) 执行行为 [m#] accessibilityFocus"
+        },
+        "selected()": {
+          "desc": "A11Y returns { boolean } 返回控件是否已选中. 别名属性或方法: [m#] isSelected 关联属性或方法: 检查状态 [m#] selected (isSelected) 执行行为 [m#] select"
+        },
+        "clickable()": {
+          "desc": "A11Y returns { boolean } 返回控件是否可点击. 别名属性或方法: [m#] isClickable 关联属性或方法: 检查状态 [m#] clickable (isClickable) 执行行为 [m#] click"
+        },
+        "longClickable()": {
+          "desc": "A11Y returns { boolean } 返回控件是否可长按. 别名属性或方法: [m#] isLongClickable 关联属性或方法: 检查状态 [m#] longClickable (isLongClickable) 执行行为 [m#] longClick"
+        },
+        "enabled()": {
+          "desc": "A11Y returns { boolean } 返回控件是否启用 (未被禁用). 别名属性或方法: [m#] isEnabled"
+        },
+        "password()": {
+          "desc": "A11Y returns { boolean } 返回控件是否是密码型控件. 别名属性或方法: [m#] isPassword"
+        },
+        "scrollable()": {
+          "desc": "A11Y returns { boolean } 返回控件是否可滚动. 别名属性或方法: [m#] isScrollable 关联属性或方法: 检查状态 [m#] scrollable (isScrollable) 执行行为 [m#] scrollBackward [m#] scrollDown [m#] scrollForward [m#] scrollLeft [m#] scrollRight [m#] scrollTo [m#] scrollUp"
+        },
+        "editable()": {
+          "desc": "6.2.0 A11Y returns { boolean } 返回控件是否可编辑. 别名属性或方法: [m#] isEditable"
+        },
+        "rowCount()": {
+          "desc": "A11Y returns { boolean } 返回 信息集控件 的行数."
+        },
+        "columnCount()": {
+          "desc": "A11Y returns { boolean } 返回 信息集控件 的列数."
+        },
+        "row()": {
+          "desc": "A11Y returns { boolean } 返回 子项信息集控件 所在行的索引值."
+        },
+        "column()": {
+          "desc": "A11Y returns { boolean } 返回 子项信息集控件 所在列的索引值."
+        },
+        "rowSpan()": {
+          "desc": "A11Y returns { boolean } 返回 子项信息集控件 纵跨的行数."
+        },
+        "columnSpan()": {
+          "desc": "A11Y returns { boolean } 返回 子项信息集控件 横跨的列数."
+        },
+        "drawingOrder()": {
+          "desc": "A11Y returns { number } 返回节点的视图绘制次序. 此次序由其父节点决定, 是一个相对于其兄弟节点的索引值.在某些情况下, 视图 (View) 绘制的过程本质上是同时发生的, 两个兄弟节点可能返回同一个索引值, 甚至此索引值可能被忽略 (返回默认值 0). console.log(pickup(/.+/).drawingOrder()); // e.g. 0"
+        },
+        "actionNames()": {
+          "desc": "A11Y returns { string[] } 返回控件支持的 控件行为 数组. let w = pickup(/.+/); /* e.g. [ ACTION_CLICK, ACTION_SET_SELECTION, ACTION_FOCUS ] */ console.log(w.actionNames()); 上述示例, 数组中的三个元素代表控件可以执行对应的行为, 即 w.click(), w.setSelection(...) 及 w.focus(). 数组中的元素均为 \"ACTION_\" 开头的控件行为 ID 的字符串形式.更多控件行为 ID"
+        },
+        "hasAction(...actions)": {
+          "desc": "A11Y actions { ...string[] } returns { boolean } 返回控件是否 全部支持 指定的一个或多个 控件行为. 参数 actions 是 可变参数, 均满足 \"ACTION_\" 开头的控件行为 ID 的字符串形式 (\"ACTION_\" 可省略). let w = pickup(/.+/); /* 判断 w 是否可点击. */ console.log(w.hasAction(\"ACTION_CLICK\")); console.log(w.hasAction(\"CLICK\")); /* ACTION_ 前缀可省略. *"
+        },
+        "performAction(action, ...arguments)": {
+          "desc": "Overload 1/2 A11Y action { number } - 行为的唯一标志符 (Action ID) arguments { ...ActionArgument[] } - 行为参数, 用于给行为传递参数 returns { boolean } - 是否行为已执行且执行过程中无异常"
+        },
+        "performAction(action, bundle)": {
+          "desc": "Overload 2/2 A11Y action { number } - 行为的唯一标志符 (Action ID) bundle { AndroidBundle } - 行为参数容器, 用于给行为传递参数 returns { boolean } - 是否行为已执行且执行过程中无异常"
+        },
+        "click()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 点击 ] 行为."
+        },
+        "longClick()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 长按 ] 行为."
+        },
+        "accessibilityFocus()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 获取无障碍焦点 ] 行为."
+        },
+        "clearAccessibilityFocus()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 清除无障碍焦点 ] 行为."
+        },
+        "focus()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 获取焦点 ] 行为."
+        },
+        "clearFocus()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 清除焦点 ] 行为."
+        },
+        "dragStart()": {
+          "desc": "6.2.0 A11Y API>=32 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 拖放开始 ] 行为."
+        },
+        "dragDrop()": {
+          "desc": "6.2.0 A11Y API>=32 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 拖放放下 ] 行为."
+        },
+        "dragCancel()": {
+          "desc": "6.2.0 A11Y API>=32 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 拖放取消 ] 行为."
+        },
+        "imeEnter()": {
+          "desc": "6.2.0 A11Y API>=30 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 输入法 ENTER 键 ] 行为."
+        },
+        "moveWindow(x, y)": {
+          "desc": "6.2.0 A11Y API>=26 x { number } - X 坐标 y { number } - Y 坐标 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 移动窗口到新位置 ] 行为."
+        },
+        "nextAtMovementGranularity(granularity, isExtendSelection)": {
+          "desc": "6.2.0 A11Y granularity { number } - 粒度 isExtendSelection { boolean } - 是否扩展选则文本 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 按粒度移至下一位置 ] 行为."
+        },
+        "nextHtmlElement(element)": {
+          "desc": "6.2.0 A11Y element { string } - 元素名称 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 按元素移至下一位置 ] 行为."
+        },
+        "pageLeft()": {
+          "desc": "6.2.0 A11Y API>=29 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 使视窗左移的翻页 ] 行为."
+        },
+        "pageUp()": {
+          "desc": "6.2.0 A11Y API>=29 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 使视窗上移的翻页 ] 行为."
+        },
+        "pageRight()": {
+          "desc": "6.2.0 A11Y API>=29 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 使视窗右移的翻页 ] 行为."
+        },
+        "pageDown()": {
+          "desc": "6.2.0 A11Y API>=29 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 使视窗下移的翻页 ] 行为."
+        },
+        "pressAndHold()": {
+          "desc": "6.2.0 A11Y API>=30 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 按住 ] 行为."
+        },
+        "previousAtMovementGranularity(granularity, isExtendSelection)": {
+          "desc": "6.2.0 A11Y granularity { number } - 粒度 isExtendSelection { boolean } - 是否扩展选则文本 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 按粒度移至上一位置 ] 行为."
+        },
+        "previousHtmlElement(element)": {
+          "desc": "6.2.0 A11Y element { string } - 元素名称 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 按元素移至上一位置 ] 行为."
+        },
+        "showTextSuggestions()": {
+          "desc": "6.2.0 A11Y API>=33 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 显示文本建议 ] 行为."
+        },
+        "showTooltip()": {
+          "desc": "6.2.0 A11Y API>=28 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 显示工具提示信息 ] 行为."
+        },
+        "hideTooltip()": {
+          "desc": "6.2.0 A11Y API>=28 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 隐藏工具提示信息 ] 行为."
+        },
+        "show()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 显示在视窗内 ] 行为."
+        },
+        "dismiss()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 消隐 ] 行为."
+        },
+        "copy()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 复制文本 ] 行为."
+        },
+        "cut()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 剪切文本 ] 行为."
+        },
+        "paste()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 粘贴文本 ] 行为."
+        },
+        "select()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 选中 ] 行为."
+        },
+        "expand()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 展开 ] 行为."
+        },
+        "collapse()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 折叠 ] 行为."
+        },
+        "scrollLeft()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 使视窗左移的滚动 ] 行为."
+        },
+        "scrollUp()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 使视窗上移的滚动 ] 行为."
+        },
+        "scrollRight()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 使视窗右移的滚动 ] 行为."
+        },
+        "scrollDown()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 使视窗下移的滚动 ] 行为."
+        },
+        "scrollForward()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 使视窗前移的滚动 ] 行为."
+        },
+        "scrollBackward()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 使视窗后移的滚动 ] 行为."
+        },
+        "scrollTo(row, column)": {
+          "desc": "A11Y row { number } - 行序数 column { number } - 列序数 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 将指定位置滚动至视窗内 ] 行为."
+        },
+        "contextClick()": {
+          "desc": "A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 上下文点击 ] 行为."
+        },
+        "setText(text)": {
+          "desc": "A11Y text { string } - 文本 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 设置文本 ] 行为."
+        },
+        "setSelection(start, end)": {
+          "desc": "A11Y start { number } - 开始位置 end { number } - 结束位置 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 选择文本 ] 行为."
+        },
+        "clearSelection()": {
+          "desc": "6.2.0 A11Y returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 取消选择文本 ] 行为."
+        },
+        "setProgress(progress)": {
+          "desc": "A11Y progress { number } - 进度值 returns { boolean } - 是否行为已执行且执行过程中无异常 控件节点执行 [ 设置进度值 ] 行为."
+        },
+        "compass(compassArg)": {
+          "desc": "6.2.0 A11Y compassArg { DetectCompass } - 罗盘参数, 用于控制罗盘定位 returns { UiObject | null } - 罗盘最终定位的控件节点 返回罗盘最终定位的 控件节点, 若定位失败, 返回 null. 罗盘定位类似于在 控件层级 中自由移动, 最终定位在某个指定的控件节点上. let w = clickable().findOnce(); console.log(w.parent()); /* 父控件. */ console.log(w.parent().parent()); /* 二级父控件."
+        },
+        "isCompass(s)": {
+          "desc": "6.2.0 A11Y s { string } - 罗盘参数 returns { UiObject | null } 检测罗盘参数是否符合既定格式. console.log(UiObject.isCompass('p2c3')); // true console.log(UiObject.isCompass('p-2c3')); // true console.log(UiObject.isCompass('p2c-3')); // true console.log(UiObject.isCompass('hello')); // false 上述示例中"
+        },
+        "ensureCompass(s)": {
+          "desc": "6.2.0 A11Y s { string } - 罗盘参数 returns { UiObject | null } 确保罗盘参数符合既定格式, 若不符合则抛出异常. UiObject.ensureCompass('p2c3'); /* 无异常. */ UiObject.ensureCompass('world'); /* 抛出异常. */"
+        },
+        "detect(w, compass)": {
+          "desc": "6.2.0 Global Overload 1/7 A11Y w { UiObject } - 控件节点 compass { DetectCompass } - 罗盘参数 returns { UiObject | null } - 探测后的控件节点 携带 罗盘参数 的控件探测. 相当于 w.compass(compass), 因此 compass 是 detect 的衍生方法."
+        },
+        "detect(w, result)": {
+          "desc": "6.2.0 Global Overload 2/7 A11Y w { UiObject } - 控件节点 result { DetectResult } - 探测结果参数 returns { UiObject | null } - 探测结果 携带 探测结果参数 的控件探测."
+        },
+        "detect(w, compass, result)": {
+          "desc": "6.2.0 Global Overload 3/7 A11Y w { UiObject } - 控件节点 compass { DetectCompass } - 罗盘参数 result { DetectResult } - 探测结果参数 returns { UiObject | null } - 探测结果 携带 罗盘参数 和 探测结果参数 的控件探测. 需特别留意 compass 和 result 的顺序, 两者均为字符串时, 前者会被解析为 罗盘参数. console.log(w.parent().parent().child(1).child(0)."
+        },
+        "detect(w, callback)": {
+          "desc": "6.2.0 Global Overload 4/7 A11Y w { UiObject } - 控件节点 callback { DetectCallback } - 探测回调 returns { UiObject | null } - 探测回调的结果 携带 探测回调 的控件探测. detect(pickup(/^[A-Z][a-z]+ ?\\d*$/), (w) => { w ? w.click() : console.warn('未找到指定控件'); });"
+        },
+        "detect(w, compass, callback)": {
+          "desc": "6.2.0 Global Overload 5/7 A11Y w { UiObject } - 控件节点 compass { DetectCompass } - 罗盘参数 callback { DetectCallback } - 探测回调 returns { UiObject | null } - 探测回调的结果 携带 罗盘参数 和 探测回调 的控件探测. detect(pickup(/^[A-Z][a-z]+ ?\\d*$/), 'k2', (w) => { w ? w.click() : console.warn('未找到指定控件'); });"
+        },
+        "detect(w, result, callback)": {
+          "desc": "6.2.0 Global Overload 6/7 A11Y w { UiObject } - 控件节点 result { DetectResult } - 探测结果参数 callback { DetectCallback } - 探测回调 returns { UiObject | null } - 探测回调的结果 携带 探测结果参数 和 探测回调 的控件探测. detect(pickup(/^[A-Z][a-z]+ ?\\d*$/), 'content', (content) => { content ? console.log(content) : c"
+        },
+        "detect(w, compass, result, callback)": {
+          "desc": "6.2.0 Global Overload 7/7 A11Y w { UiObject } - 控件节点 compass { DetectCompass } - 罗盘参数 result { DetectResult } - 探测结果参数 callback { DetectCallback } - 探测回调 returns { UiObject | null } - 探测回调的结果 携带 罗盘参数, 探测结果参数 和 探测回调 的控件探测. 需特别留意 compass 和 result 的顺序, 两者均为字符串时, 前者会被解析为 罗盘参数. detect"
+        }
+      }
+    },
+    "uiObjectCollectionType": {
+      "methods": {
+        "isEmpty()": {
+          "desc": "6.2.0 returns { boolean } 返回集合是否为空."
+        },
+        "isNotEmpty()": {
+          "desc": "6.2.0 returns { boolean } 返回集合是否非空."
+        },
+        "empty()": {
+          "desc": "DEPRECATED returns { boolean } 返回集合是否为空. 已弃用, 建议使用 isEmpty 替代."
+        },
+        "nonEmpty()": {
+          "desc": "DEPRECATED returns { boolean } 返回集合是否非空. 已弃用, 建议使用 isNotEmpty 替代."
+        },
+        "toArray()": {
+          "desc": "转换集合为 Java 数组."
+        },
+        "toList()": {
+          "desc": "6.2.0 returns { JavaArrayList<UiObject> } 转换集合为 Java 数组列表."
+        },
+        "get(i)": {
+          "desc": "DEPRECATED returns { UiObject } 按索引获取集合中的 UiObject 元素. 已弃用, 建议使用数组下标形式访问元素. let wc = pickup(/.+/, '{}'); if (wc.length >= 2) { console.log(wc.get(2) instanceof UiObject); // true console.log(wc[2] instanceof UiObject); // true }"
+        },
+        "size()": {
+          "desc": "DEPRECATED returns { UiObject } 返回集合大小. 已弃用, 建议使用 length 属性. let wc = pickup(/.+/, '{}'); console.log(wc.size()); // e.g. 23 console.log(wc.length); // e.g. 23"
+        },
+        "each(consumer)": {
+          "desc": "DEPRECATED consumer { (w: UiObject) => void } - 消费者 returns { UiObjectCollection } 对集合中每个元素执行一次消费. 已弃用, 建议使用 forEach. let wc = pickup(/.+/, '{}'); wc.each(w => console.log(w.content())); wc.forEach(w => console.log(w.content()));"
+        },
+        "find(selector)": {
+          "desc": "A11Y selector { UiSelector } - 选择器 returns { UiObjectCollection } 筛选新的控件集合. 以集合中每一个元素为根节点, 依次按选择器筛选出所有满足条件的后代节点加入新集合, 将此新集合作为返回结果. /* 例如此集合中共有 3 个控件. */ let wc = pickup(/.+/); console.log(wc.length); // 3 /* 3 个控件作为根节点, 其所有的子孙节点分别有 10, 50, 200 个. */ console.log(wc.map(w => w.find"
+        },
+        "findOne(selector)": {
+          "desc": "A11Y selector { UiSelector } - 选择器 returns { UiObject | null } 筛选一个控件. 以集合中每一个元素为根节点, 遍历其所有后代节点, 当满足选择器的筛选条件时, 返回此控件并停止筛选.无满足筛选条件的控件时返回 null. let wc = pickup(/.+/); console.log(wc.findOne(clickable(true))); /* 返回一个可点击控件或 null. */"
+        },
+        "performAction(action, ...arguments)": {
+          "desc": "A11Y action { number } - 行为的唯一标志符 (Action ID) arguments { ...ActionArgument[] } - 行为参数, 用于给行为传递参数 returns { boolean } 返回行为是否全部执行成功. 注: 即使在执行过程中, 某一个控件执行失败, 后续控件依旧继续执行行为, 而非立即终止. 参阅: UiObjectActions 章节."
+        },
+        "click()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 点击 ] 行为."
+        },
+        "longClick()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 长按 ] 行为."
+        },
+        "accessibilityFocus()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 获取无障碍焦点 ] 行为."
+        },
+        "clearAccessibilityFocus()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 清除无障碍焦点 ] 行为."
+        },
+        "focus()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 获取焦点 ] 行为."
+        },
+        "clearFocus()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 清除焦点 ] 行为."
+        },
+        "dragStart()": {
+          "desc": "6.2.0 A11Y API>=32 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 拖放开始 ] 行为."
+        },
+        "dragDrop()": {
+          "desc": "6.2.0 A11Y API>=32 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 拖放放下 ] 行为."
+        },
+        "dragCancel()": {
+          "desc": "6.2.0 A11Y API>=32 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 拖放取消 ] 行为."
+        },
+        "imeEnter()": {
+          "desc": "6.2.0 A11Y API>=30 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 输入法 ENTER 键 ] 行为."
+        },
+        "moveWindow(x, y)": {
+          "desc": "6.2.0 A11Y API>=26 x { number } - X 坐标 y { number } - Y 坐标 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 移动窗口到新位置 ] 行为."
+        },
+        "nextAtMovementGranularity(granularity, isExtendSelection)": {
+          "desc": "6.2.0 A11Y granularity { number } - 粒度 isExtendSelection { boolean } - 是否扩展选则文本 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 按粒度移至下一位置 ] 行为."
+        },
+        "nextHtmlElement(element)": {
+          "desc": "6.2.0 A11Y element { string } - 元素名称 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 按元素移至下一位置 ] 行为."
+        },
+        "pageLeft()": {
+          "desc": "6.2.0 A11Y API>=29 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 使视窗左移的翻页 ] 行为."
+        },
+        "pageUp()": {
+          "desc": "6.2.0 A11Y API>=29 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 使视窗上移的翻页 ] 行为."
+        },
+        "pageRight()": {
+          "desc": "6.2.0 A11Y API>=29 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 使视窗右移的翻页 ] 行为."
+        },
+        "pageDown()": {
+          "desc": "6.2.0 A11Y API>=29 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 使视窗下移的翻页 ] 行为."
+        },
+        "pressAndHold()": {
+          "desc": "6.2.0 A11Y API>=30 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 按住 ] 行为."
+        },
+        "previousAtMovementGranularity(granularity, isExtendSelection)": {
+          "desc": "6.2.0 A11Y granularity { number } - 粒度 isExtendSelection { boolean } - 是否扩展选则文本 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 按粒度移至上一位置 ] 行为."
+        },
+        "previousHtmlElement(element)": {
+          "desc": "6.2.0 A11Y element { string } - 元素名称 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 按元素移至上一位置 ] 行为."
+        },
+        "showTextSuggestions()": {
+          "desc": "6.2.0 A11Y API>=33 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 显示文本建议 ] 行为."
+        },
+        "showTooltip()": {
+          "desc": "6.2.0 A11Y API>=28 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 显示工具提示信息 ] 行为."
+        },
+        "hideTooltip()": {
+          "desc": "6.2.0 A11Y API>=28 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 隐藏工具提示信息 ] 行为."
+        },
+        "show()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 显示在视窗内 ] 行为."
+        },
+        "dismiss()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 消隐 ] 行为."
+        },
+        "copy()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 复制文本 ] 行为."
+        },
+        "cut()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 剪切文本 ] 行为."
+        },
+        "paste()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 粘贴文本 ] 行为."
+        },
+        "select()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 选中 ] 行为."
+        },
+        "expand()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 展开 ] 行为."
+        },
+        "collapse()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 折叠 ] 行为."
+        },
+        "scrollLeft()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 使视窗左移的滚动 ] 行为."
+        },
+        "scrollUp()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 使视窗上移的滚动 ] 行为."
+        },
+        "scrollRight()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 使视窗右移的滚动 ] 行为."
+        },
+        "scrollDown()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 使视窗下移的滚动 ] 行为."
+        },
+        "scrollForward()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 使视窗前移的滚动 ] 行为."
+        },
+        "scrollBackward()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 使视窗后移的滚动 ] 行为."
+        },
+        "scrollTo(row, column)": {
+          "desc": "A11Y row { number } - 行序数 column { number } - 列序数 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 将指定位置滚动至视窗内 ] 行为."
+        },
+        "contextClick()": {
+          "desc": "A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 上下文点击 ] 行为."
+        },
+        "setText(text)": {
+          "desc": "A11Y text { string } - 文本 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 设置文本 ] 行为."
+        },
+        "setSelection(start, end)": {
+          "desc": "A11Y start { number } - 开始位置 end { number } - 结束位置 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 选择文本 ] 行为."
+        },
+        "clearSelection()": {
+          "desc": "6.2.0 A11Y returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 取消选择文本 ] 行为."
+        },
+        "setProgress(progress)": {
+          "desc": "A11Y progress { number } - 进度值 returns { boolean } - 是否行为已全部执行且执行过程中无异常 控件集合执行 [ 设置进度值 ] 行为."
+        },
+        "of(list)": {
+          "desc": "将控件数组转换为 UiObjectCollection. let wA = pickup(/hello.+/); let wB = pickup({ clickable: true }); let wc = UiObjectCollection.of([ wA, wB ]); /* 对 UiObjectCollection 进行操作. */ wc.click();"
+        }
+      }
+    }
+  }
+}
