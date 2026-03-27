@@ -6,7 +6,7 @@
 
 ## 中文
 
-本项目为 [Opecode](https://github.com/opencode) 编写的 AutoJs6 技能库。
+本项目为 [Opecode]([https://github.com/opencode](https://github.com/anomalyco/opencode)) 编写的 AutoJs6 技能库。
 
 数据参考来源：
 - [AutoJs6](https://github.com/SuperMonster003/AutoJs6)
