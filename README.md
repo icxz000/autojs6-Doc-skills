@@ -20,7 +20,7 @@
 
 ## English
 
-This project is an AutoJs6 skill library created by [Opecode](https://github.com/opencode).
+This project is an AutoJs6 skill library created by [Opecode](https://github.com/anomalyco/opencode).
 
 Data references:
 - [AutoJs6](https://github.com/SuperMonster003/AutoJs6)
